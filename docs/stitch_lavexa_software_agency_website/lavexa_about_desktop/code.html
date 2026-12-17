@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — LAVEXA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-3 text-on-surface">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xl">
+        <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Industries</a>
+        <a href="../about-desktop/AboutDesktop.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">About</a>
+      </nav>
+
+      <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Start a Project</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Operational Ideology Hero -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Operational Ideology</span>
+          <h1 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+            We build digital products, not just temporary scripts.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Most traditional development shops hand over a code framework and vanish. LAVEXA operates as your product engineering partner — collaborating on architectural roadmaps, infrastructure scaling, and long-term maintenance.
+          </p>
+        </div>
+        <div class="col-span-6 rounded border border-outline-variant bg-surface-container-lowest p-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLWEJ1TbknbhiDiZVgVpQ7-aYk54aYKThES4dUhOdzO9wpqvaoyxMvPm7ziXandhPVK2yjx3Qi12xb0aMJZUvknwKraHFjoBt-JRZC-qWMP1CeH7Z2-qiDfXNTLBU0FDhOU4Hejvgeectw3vSWdSGHvG277HrHOVtmHhCOd2BeQNCLGyvJ8XLYGodpl41Rf7FdFIKKPcQZ0gIBM7hZufjaP8FSK-of5Z1ZfIZJU9TFNJI2w-tiFYphDcOWUkdsYTPPR8I" alt="LAVEXA software engineering studio workspace" class="w-full h-80 object-cover rounded-sm">
+        </div>
+      </div>
+    </section>
+
+    <!-- System Specification -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-5 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// System Specification</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Our architecture favors deterministic systems over clever ones.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            We write elegant, low-complexity software designed to be understood, tested, and run anywhere — with clear data boundaries, observable transactions, and infrastructure that scales without a re-architecture.
+          </p>
+        </div>
+
+        <div class="col-span-7 rounded border border-outline-variant bg-surface-container-lowest p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">lavexa_spec.yaml</span>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">VERIFIED</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md font-mono text-mono-sm">
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="text-on-surface-variant" data-design-text-token="mono-sm">pod_composition:</span>
+              <span class="text-on-surface" data-design-text-token="mono-sm">100% Senior Engineers</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="text-on-surface-variant" data-design-text-token="mono-sm">delivery_cadence:</span>
+              <span class="text-on-surface" data-design-text-token="mono-sm">Weekly Demoable Releases</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="text-on-surface-variant" data-design-text-token="mono-sm">security_posture:</span>
+              <span class="text-on-surface" data-design-text-token="mono-sm">Zero-Trust From Day Zero</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="text-on-surface-variant" data-design-text-token="mono-sm">code_ownership:</span>
+              <span class="text-on-surface" data-design-text-token="mono-sm">100% Client IP &amp; IaC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why LAVEXA Grid -->
+    <section class="bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Why LAVEXA</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">What changes when LAVEXA is behind your product.</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Senior-Only Pods</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Every engagement is staffed by senior engineers, not a rotating bench of trainees. You work directly with the people writing your code.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Security From Day Zero</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Threat modeling and access design happen during architecture, not as a pre-launch audit. Fewer surprises, fewer rewrites.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Transparent Delivery</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Weekly demos, shared backlogs, and direct access to engineering leads — no black-box status reports.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Built to Last</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We design for the system you&#39;ll have in three years, not just the one you need this quarter.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-sm grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-4 flex flex-col gap-3">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+          <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          High-integrity product engineering for founders and teams building mission-critical digital systems.
+        </p>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Company</span>
+        <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Home</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">About</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Industries</a>
+        <a href="../start-project-desktop/StartProjectDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Contact</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Services</span>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Application Engineering</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">AI &amp; Automation</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Cloud &amp; DevOps</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Secure Systems</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Contact</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">lavexa.dev</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Global Engineering Pods</span>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-4 flex items-center justify-between">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies. All rights reserved.</span>
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

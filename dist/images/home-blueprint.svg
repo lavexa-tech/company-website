@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#F3F4F2"/>
+  <rect x="48" y="48" width="864" height="444" fill="#FFFFFF" stroke="#BEC9C2"/>
+  <path d="M48 180H912M48 300H912M48 420H912M288 48V492M576 48V492" stroke="#BEC9C2" stroke-width="1"/>
+  <rect x="72" y="72" width="180" height="84" fill="#DAE5DE" stroke="#004532"/>
+  <rect x="312" y="204" width="220" height="72" fill="#FFFFFF" stroke="#004532"/>
+  <rect x="600" y="324" width="260" height="96" fill="#F9FAF8" stroke="#065F46"/>
+  <circle cx="180" cy="360" r="36" stroke="#D97707" stroke-width="2"/>
+  <path d="M162 360H198M180 342V378" stroke="#D97707" stroke-width="2"/>
+  <text x="72" y="510" fill="#004532" font-family="Spline Sans Mono, monospace" font-size="14">system_architecture.blueprint</text>
+  <text x="700" y="510" fill="#065F46" font-family="Spline Sans Mono, monospace" font-size="14">99.98% UPTIME</text>
+</svg>

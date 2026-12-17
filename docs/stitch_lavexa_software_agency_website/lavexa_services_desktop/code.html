@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — LAVEXA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-3 text-on-surface">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xl">
+        <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+        <a href="../services-desktop/ServicesDesktop.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Industries</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+      </nav>
+
+      <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Start a Project</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Header -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-md">
+        <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Capabilities Matrix</span>
+        <h1 class="font-display text-display-md text-on-surface max-w-3xl text-balance" data-design-text-token="display-md">
+          Comprehensive Product Engineering
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          We deploy cross-functional senior squads to engineer reliable software systems, intelligent automation pipelines, and audited cloud infrastructure.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4 Core Service Pillars -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
+
+        <!-- Service 01 -->
+        <article class="grid grid-cols-12 gap-gutter-xl p-8 rounded bg-surface-container-lowest border border-outline-variant items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SERVICE 01 // FULL-STACK</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Application Engineering</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Designing and shipping scalable SaaS platforms, enterprise portals, custom dashboards, and cross-platform native iOS/Android apps built for performance and future growth.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">SaaS</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">React</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Node.js</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">iOS/Android</span>
+            </div>
+          </div>
+          <div class="col-span-7 grid grid-cols-2 gap-gutter-md">
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Multi-Tenant SaaS</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tenant isolation, billing metering, and role-based access control.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Enterprise Portals</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">High-density operational dashboards and internal workflow tools.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">API &amp; Microservices</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Versioned REST and GraphQL contracts with strict schema validation.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mobile Applications</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Offline-capable iOS and Android apps with native telemetry.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 02 -->
+        <article class="grid grid-cols-12 gap-gutter-xl p-8 rounded bg-surface-container-lowest border border-outline-variant items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SERVICE 02 // INTELLIGENCE</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI &amp; Intelligent Automation</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Moving teams beyond basic scripting into production-ready Generative AI, natural language interfaces, workflow automation, and predictive data analysis engines.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Generative AI</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">LLMs</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Automation</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Python</span>
+            </div>
+          </div>
+          <div class="col-span-7 grid grid-cols-2 gap-gutter-md">
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">RAG &amp; Knowledge Systems</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Grounded retrieval pipelines with source citations and access guardrails.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Agentic Workflows</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Deterministic tool-calling pipelines with human-in-the-loop approvals.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Evaluation &amp; Guardrails</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Automated regression suites, PII redaction, and output schema checks.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Predictive Analytics</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Forecasting models and anomaly detection wired into live ops.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 03 -->
+        <article class="grid grid-cols-12 gap-gutter-xl p-8 rounded bg-surface-container-lowest border border-outline-variant items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SERVICE 03 // INFRASTRUCTURE</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cloud &amp; DevOps Infrastructure</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              High-availability AWS architecture planning and execution: deterministic Infrastructure as Code, containerization, CI/CD automation, and deep observability to eliminate downtime.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">AWS</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Terraform</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Docker</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">CI/CD</span>
+            </div>
+          </div>
+          <div class="col-span-7 grid grid-cols-2 gap-gutter-md">
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Infrastructure as Code</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reproducible Terraform modules for multi-region cloud topologies.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kubernetes &amp; Containers</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Zero-downtime blue/green deployments and autoscaling clusters.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">CI/CD Pipelines</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Automated test gates, artifact signing, and instant rollbacks.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Observability &amp; SRE</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Distributed tracing, SLO alerting, and structured log aggregation.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 04 -->
+        <article class="grid grid-cols-12 gap-gutter-xl p-8 rounded bg-surface-container-lowest border border-outline-variant items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SERVICE 04 // SECURITY</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Secure-by-Design Software</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Security is built into our initialization logic, not bolted on at the end: deep code reviews, vulnerability lifecycle management, penetration mapping, and cloud environment hardening.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Zero Trust</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">SecOps</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Pen-Testing</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Compliance</span>
+            </div>
+          </div>
+          <div class="col-span-7 grid grid-cols-2 gap-gutter-md">
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Threat Modeling</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Architecture-level attack surface mapping before sprint one.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Identity &amp; Zero Trust</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SSO/SAML, least-privilege IAM, and encrypted service meshes.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Compliance Readiness</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SOC 2, HIPAA, and ISO 27001 technical controls and audit trails.</span>
+            </div>
+            <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Continuous Hardening</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SAST/DAST scanning, dependency auditing, and penetration testing.</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Need a dedicated engineering squad?</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Share your technical scope and receive an architecture assessment within one business day.</p>
+        </div>
+        <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Start a Project</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-sm grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-4 flex flex-col gap-3">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+          <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          High-integrity product engineering for founders and teams building mission-critical digital systems.
+        </p>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Company</span>
+        <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Home</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">About</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Industries</a>
+        <a href="../start-project-desktop/StartProjectDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Contact</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Services</span>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Application Engineering</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">AI &amp; Automation</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Cloud &amp; DevOps</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Secure Systems</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Contact</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">lavexa.dev</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Global Engineering Pods</span>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-4 flex items-center justify-between">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies. All rights reserved.</span>
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>
