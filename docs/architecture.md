@@ -29,12 +29,13 @@ No auth, CMS, or app backend in v1. Contact is a client-side intake form that po
 /industries       Industries
 /about            About
 /vision-mission   Vision & Mission (footer Company)
+/case-studies     Case Studies (hash #fintech…#saas; footer Company + Home section)
 /careers          Careers (internships)
 /start-a-project  Start a Project (footer: Contact)
 ```
 
 Primary nav: Home · Services · Industries · About · Careers  
-Footer Company also: Vision & Mission  
+Footer Company also: Vision & Mission · Case Studies  
 Global CTA: Start a Project → `/start-a-project`
 
 ## 4. Application structure
@@ -53,20 +54,22 @@ src/
     About.jsx
     VisionMission.jsx
     Careers.jsx
+    CaseStudies.jsx
     StartProject.jsx
   components/
     chrome/                 # Logo, Header, Footer, MobileNav, ScrollToTop
     ui/                     # Button, Badge, Card, Input, Textarea, Tag, SectionMarker, Container
-    sections/               # Home compositions (Hero, StatsBar, ClientsMarquee, …)
+    sections/               # Home compositions (Hero, StatsBar, ClientsMarquee, CaseStudiesPreview, …)
     motion/                 # ScrollReveal
     services/               # ServicePillar
     industries/             # IndustryCard
+    caseStudies/            # CaseStudyTabs, dossier sections, CaseStudyCard
     about/                  # SpecPanel, WhyGrid
     vision/                 # VisionMissionCards, PrinciplesGrid
     careers/                # InternshipRoleCard, MentorshipGrid, InternshipApplicationForm
     contact/                # ContactChannels, ProjectIntakeForm
-  content/                  # Typed JS modules, including careers.js, clients.js, vision.js
-  hooks/                    # usePrefersReducedMotion
+  content/                  # Typed JS modules, including caseStudies.js, careers.js, clients.js, vision.js
+  hooks/                    # usePrefersReducedMotion, useCaseStudyHash
   styles/                   # motion.css (imported from index.css)
   assets/images/
   lib/                      # contactApi.js, analytics.js (optional)
@@ -81,7 +84,7 @@ src/
 
 ### Home
 
-Hero (constellation + typewriter) → Stats (count-up) → Trusted-By clients marquee → Domains → Engineering pillars → Process (Phase 01–04) → Capabilities preview → Project CTA → Footer
+Hero (constellation + typewriter) → Stats (count-up) → Trusted-By clients marquee → Domains → Engineering pillars → Process (Phase 01–04) → Capabilities preview → Case Studies preview → Project CTA → Footer
 
 ### Services
 
@@ -107,6 +110,10 @@ Page header (openings badge + program card) → Current openings (2 internship r
 
 Hero (badge + north-star card) → Vision & Mission cards → Principles in Practice (4) → Bottom CTA (Start a Project / About)
 
+### Case Studies
+
+Tab strip (hash deep-links) → 5 dossier pages (Overview → Problems → Architecture → Implementation → Outcomes) → prev/next + CTA
+
 ## 7. Design token layer
 
 Implement from `lavexa_design_system.md`:
@@ -125,7 +132,7 @@ content/*.js  →  pages compose sections  →  static HTML
 ProjectIntakeForm / InternshipApplicationForm → validate → POST contact provider → success/error UI
 ```
 
-Shared content modules drive Home previews and full pages (e.g. `industries.js`, `services.js`, `careers.js`). Both forms post through `contactApi.js` (Formspree or demo mode), tagged with `formType`.
+Shared content modules drive Home previews and full pages (e.g. `industries.js`, `services.js`, `careers.js`, `caseStudies.js`). Both forms post through `contactApi.js` (Formspree or demo mode), tagged with `formType`. `caseStudies.js` drives both Home cards and the dossier page.
 
 ## 9. Responsive strategy
 
@@ -133,4 +140,4 @@ Single responsive app. Desktop HTML = `md+` reference; mobile HTML (~390px) = de
 
 ## 10. Non-goals (v1)
 
-Case-study detail routes, blog, dark mode, CMS, auth, glassmorphism, decorative gradients, heavy animation.
+Blog, dark mode, CMS, auth, glassmorphism, decorative gradients, heavy animation.

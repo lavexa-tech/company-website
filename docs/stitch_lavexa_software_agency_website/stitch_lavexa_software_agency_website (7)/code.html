@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVEXA — Case Studies (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Mobile Header Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+      <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-2.5 text-on-surface">
+        <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="../start-project-mobile/StartProjectMobile.html" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Start Project</a>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-3 flex flex-col gap-2">
+      <a href="../home-mobile/HomeMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Home</a>
+      <a href="../services-mobile/ServicesMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Services</a>
+      <a href="../industries-mobile/IndustriesMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Industries</a>
+      <a href="../about-mobile/AboutMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">About</a>
+      <a href="../careers-mobile/CareersMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Careers</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Domain Selector -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-4 flex flex-col gap-3">
+      <a href="../home-mobile/HomeMobile.html#case-studies" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Case Studies</span>
+      </a>
+      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Select Case Study Domain">
+        <button type="button" data-study="fintech" class="cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-primary bg-primary text-on-primary">01 FinTech</button>
+        <button type="button" data-study="healthcare" class="cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant">02 Health</button>
+        <button type="button" data-study="logistics" class="cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant">03 Logistics</button>
+        <button type="button" data-study="retail" class="cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant">04 Retail</button>
+        <button type="button" data-study="proptech" class="cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant">05 PropTech</button>
+        <button type="button" data-study="saas" class="cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant">06 SaaS</button>
+      </div>
+    </section>
+
+    <!-- Page 01: Executive Overview -->
+    <section class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm" id="cs-badge">PAGE 01 / 05 · FINTECH &amp; PAYMENTS</span>
+      <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile" id="cs-title">Real-Time Treasury Clearing &amp; PCI-DSS Ledger Engine</h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md" id="cs-overview">
+        A B2B commercial treasury clearing house engaged LAVEXA to replace a brittle overnight batch settlement pipeline with an immutable, real-time double-entry ledger.
+      </p>
+      <div class="grid grid-cols-2 gap-gutter-sm" id="cs-kpis">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-0.5">
+          <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">99.99%</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Accuracy</span>
+        </div>
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-0.5">
+          <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">&lt;120ms</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Ledger Write</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 02: Problem Statement -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 02 / 05 · Problem &amp; Discovery</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Legacy Bottlenecks</h2>
+      <div class="flex flex-col gap-gutter-sm" id="cs-problems">
+        <article class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Overnight Batch Reconciliation</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">CSV exports created 18-hour blind spots where treasury ops could not verify liquidity.</p>
+        </article>
+        <article class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mutable Balance Rows</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Direct SQL updates prevented deterministic replay during external audits.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Page 03: Architecture & Design -->
+    <section class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 03 / 05 · Architecture &amp; Design</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">4-Tier System Blueprint</h2>
+      <div class="flex flex-col gap-gutter-sm" id="cs-arch">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">01 · INGESTION</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zero-Trust Edge</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">mTLS termination, HMAC verification, and strict idempotency keys.</p>
+        </div>
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">02 · CORE ENGINE</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Event-Sourced Ledger</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Append-only double-entry journal with HSM cryptographic signing.</p>
+        </div>
+      </div>
+      <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">UX &amp; Security Controls</span>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm" id="cs-ux">Tabular-numeral Operations Console with AWS KMS/HSM envelope encryption and dual-approval workflows.</p>
+      </div>
+    </section>
+
+    <!-- Page 04: Implementation & Stack -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 04 / 05 · Implementation &amp; Stack</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Engineering Modules</h2>
+      <div class="flex flex-col gap-gutter-sm" id="cs-modules">
+        <article class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Double-Entry Posting Engine</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Atomic PostgreSQL transactions enforcing zero floating-point drift.</p>
+        </article>
+        <article class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Terraform Multi-AZ Hardening</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Declarative AWS ECS + Aurora Multi-AZ with automated canary rollbacks.</p>
+        </article>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="cs-stack">
+        <span class="px-2.5 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Node.js</span>
+        <span class="px-2.5 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">PostgreSQL</span>
+        <span class="px-2.5 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">AWS</span>
+      </div>
+    </section>
+
+    <!-- Page 05: Outcomes & Next -->
+    <section class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 05 / 05 · Outcomes &amp; Impact</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Before vs. After</h2>
+      <div class="flex flex-col gap-2" id="cs-benchmarks">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Reconciliation Latency</span>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">18h batch → &lt;120ms real-time</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button type="button" id="cs-prev" class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">← Prev Study</button>
+        <button type="button" id="cs-next" class="px-3 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Next Study →</button>
+      </div>
+      <a href="../start-project-mobile/StartProjectMobile.html" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Build a Similar System</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Shared Mobile Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-8 flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <div class="inline-flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-label-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">High-integrity product engineering for mission-critical digital systems.</p>
+    </div>
+    <div class="border-t border-outline-variant pt-4 flex flex-col gap-1">
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies.</span>
+      <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var order = ['fintech', 'healthcare', 'logistics', 'retail', 'proptech', 'saas'];
+      var studies = {
+        fintech: {
+          badge: 'PAGE 01 / 05 · FINTECH & PAYMENTS',
+          title: 'Real-Time Treasury Clearing & PCI-DSS Ledger Engine',
+          overview: 'Replaced a brittle overnight batch settlement pipeline with an immutable, real-time double-entry ledger capable of sub-second finality and continuous PCI-DSS Level 1 auditability.',
+          kpis: [['99.99%', 'Accuracy'], ['<120ms', 'Ledger Write']],
+          problems: [
+            ['Overnight Batch Reconciliation', 'CSV exports created 18-hour blind spots where treasury ops could not verify liquidity.'],
+            ['Mutable Balance Rows', 'Direct SQL updates prevented deterministic replay during external audits.']
+          ],
+          arch: [
+            ['01 · INGESTION', 'Zero-Trust Edge', 'mTLS termination, HMAC verification, and strict idempotency keys.'],
+            ['02 · CORE ENGINE', 'Event-Sourced Ledger', 'Append-only double-entry journal with HSM cryptographic signing.']
+          ],
+          ux: 'Tabular-numeral Operations Console with AWS KMS/HSM envelope encryption and dual-approval workflows.',
+          modules: [
+            ['Double-Entry Posting Engine', 'Atomic PostgreSQL transactions enforcing zero floating-point drift.'],
+            ['Terraform Multi-AZ Hardening', 'Declarative AWS ECS + Aurora Multi-AZ with automated canary rollbacks.']
+          ],
+          stack: ['Node.js', 'PostgreSQL', 'Zero Trust', 'AWS'],
+          benchmarks: [
+            ['Reconciliation Latency', '18h batch → <120ms real-time'],
+            ['Duplicate Payouts', '4–6 / qtr → 0 (100% idempotent)']
+          ]
+        },
+        healthcare: {
+          badge: 'PAGE 01 / 05 · HEALTHCARE · AI & AUTOMATION',
+          title: 'HIPAA-Compliant HL7/FHIR Diagnostic Triage Pipeline',
+          overview: 'Automated clinical referral intake, de-identified unstructured pathology documents, and routed priority cases across 38 connected clinics.',
+          kpis: [['54%', 'Faster Triage'], ['38', 'Clinics Synced']],
+          problems: [
+            ['Unstructured Fax & PDF Referrals', '65% of pathology orders arrived as scanned PDFs requiring manual re-keying.'],
+            ['Zero PII Redaction Guardrails', 'Off-the-shelf AI posed unacceptable PHI leakage risks.']
+          ],
+          arch: [
+            ['01 · INGESTION', 'PHI Redaction Gate', 'Deterministic NER scrubbing removes patient identifiers pre-inference.'],
+            ['02 · INTEROP', 'HL7/FHIR Adapter', 'Bi-directional FHIR R4 & HL7 v2 message broker with validation.']
+          ],
+          ux: 'Split-pane Triage Workbench with confidence badges inside a HIPAA-eligible AWS VPC.',
+          modules: [
+            ['PHI De-Identification Proxy', 'Sub-50ms Python NER pipeline masking names, MRNs, and DOBs.'],
+            ['Ontology Grounding Engine', 'Validates extracted diagnoses against live ICD-10 and LOINC dictionaries.']
+          ],
+          stack: ['Python', 'LLMs', 'HL7/FHIR', 'SecOps'],
+          benchmarks: [
+            ['Referral Triage Time', '24 mins → 11 mins (54% faster)'],
+            ['PHI Audit Trail', 'Partial logs → 100% immutable']
+          ]
+        },
+        logistics: {
+          badge: 'PAGE 01 / 05 · LOGISTICS · CLOUD & DEVOPS',
+          title: 'Cold-Chain Fleet Telemetry & Multi-Region Dispatch Hub',
+          overview: 'Re-architected a single-region IoT ingestion pipeline into an active-active multi-region AWS platform handling 4.2M daily sensor events.',
+          kpis: [['4.2M', 'Daily Events'], ['99.98%', 'Uptime SLA']],
+          problems: [
+            ['Single-Region Bottlenecks', 'All fleet gateways terminated in one AWS region, causing timeouts.'],
+            ['Unbuffered Ingestion', 'Direct relational writes dropped 8% of telemetry packets at peak.']
+          ],
+          arch: [
+            ['01 · EDGE', 'Geo-Routed MQTT/HTTP', 'Route53 latency routing into regional API Gateways.'],
+            ['02 · STREAM', 'Kafka Event Buffer', 'Partitioned MSK topics absorbing 10x burst spikes with zero loss.']
+          ],
+          ux: 'Live Fleet Dispatch Map with thermal excursion heatmaps and X.509 mTLS device certificates.',
+          modules: [
+            ['Terraform Multi-Region IaC', 'Identical VPCs, MSK clusters, and EKS nodes across two regions.'],
+            ['Karpenter Cost Optimizer', 'Right-sizes Spot and Graviton nodes, cutting compute spend by 31%.']
+          ],
+          stack: ['AWS', 'Terraform', 'Docker', 'CI/CD'],
+          benchmarks: [
+            ['Telemetry Packet Loss', '8.2% at peak → 0.00%'],
+            ['Region Failover', '4+ hours manual → < 90s auto']
+          ]
+        },
+        retail: {
+          badge: 'PAGE 01 / 05 · RETAIL & E-COMMERCE · APPLICATION ENG',
+          title: 'High-Concurrency Headless ERP Inventory Sync Engine',
+          overview: 'Eliminated flash-sale overselling across 140+ stores by replacing 15-minute ERP polling with atomic Redis reservations and headless checkout.',
+          kpis: [['12k/m', 'Peak Req'], ['0%', 'Oversell Rate']],
+          problems: [
+            ['15-Minute ERP Polling Lag', 'Storefront stock counts lagged behind warehouse and POS sales.'],
+            ['Database Row Contention', 'Popular SKUs locked PostgreSQL rows during flash drops.']
+          ],
+          arch: [
+            ['01 · STOREFRONT', 'Headless React Edge', 'Edge-cached catalog with optimistic cart state.'],
+            ['02 · RESERVATION', 'Redis Lua Edge Lock', 'Atomic 10-minute inventory holds executed in < 5ms.']
+          ],
+          ux: 'Single-page checkout with PCI SAQ-A tokenization and multi-PSP failover.',
+          modules: [
+            ['Atomic Redis Stock Locker', 'Lua-scripted inventory decrements preventing flash-sale race conditions.'],
+            ['ERP Change-Data-Capture', 'Streams warehouse updates to storefront within 800ms.']
+          ],
+          stack: ['React', 'Node.js', 'Docker', 'AWS'],
+          benchmarks: [
+            ['Oversell Rate', '6.4% cancelled → 0.0%'],
+            ['p95 Checkout', '2.4 seconds → 380ms']
+          ]
+        },
+        proptech: {
+          badge: 'PAGE 01 / 05 · PROPTECH · AI & APPLICATION ENG',
+          title: 'Commercial Lease Abstraction & Portfolio Risk Portal',
+          overview: 'Automated 400-page commercial lease abstraction across 1,400+ properties with page-level citation traceability and geospatial risk analytics.',
+          kpis: [['82%', 'Less Review'], ['1,400+', 'Leases Indexed']],
+          problems: [
+            ['400-Page PDF Bottlenecks', 'Asset managers spent 6+ hours per lease hunting for escalation clauses.'],
+            ['Unverifiable AI Summaries', 'Generic summarizers lacked links back to exact contract pages.']
+          ],
+          arch: [
+            ['01 · INGESTION', 'OCR & Layout Parser', 'Preserves tables and amendments from multi-decade scanned leases.'],
+            ['02 · EXTRACTION', 'Cited Clause RAG', 'Extracts 48 commercial fields with PDF bounding-box coordinates.']
+          ],
+          ux: 'Dual-pane Lease Verifier with 1-click bounding-box jump and KMS-encrypted tenant buckets.',
+          modules: [
+            ['Bounding-Box Citation Linker', 'Maps every extracted value to exact PDF page polygons.'],
+            ['PostGIS Portfolio Map', 'Visualizes regional tenant concentration and WALT risk.']
+          ],
+          stack: ['React', 'Python', 'Generative AI', 'PostgreSQL'],
+          benchmarks: [
+            ['Abstraction Time', '6.5 hours → 1.1 hours (82% faster)'],
+            ['CAM Leakage', 'Undetected → $2.1M recovered']
+          ]
+        },
+        saas: {
+          badge: 'PAGE 01 / 05 · B2B SAAS · SECURE-BY-DESIGN',
+          title: 'Multi-Tenant Enterprise RBAC & Public Developer API',
+          overview: 'Unblocked Fortune 500 enterprise deals with PostgreSQL Row-Level Security, SAML 2.0 / SCIM provisioning, and a versioned developer API.',
+          kpis: [['3.4x', 'Deal Velocity'], ['SOC 2', 'Type II Passed']],
+          problems: [
+            ['Shared-Table Data Risk', 'Missing DB-level tenant enforcement risked cross-tenant exposure.'],
+            ['Manual User Onboarding', 'IT admins lacked automated Okta/Entra SCIM provisioning.']
+          ],
+          arch: [
+            ['01 · IDENTITY', 'SAML 2.0 & SCIM Hub', 'Okta and Entra SSO with automated group-to-role mapping.'],
+            ['02 · DATA', 'PostgreSQL RLS', 'Database-enforced Row-Level Security on every query.']
+          ],
+          ux: 'Self-serve Enterprise Admin Console with live SCIM logs and interactive API playground.',
+          modules: [
+            ['PostgreSQL Row-Level Security', 'Enforces tenant_id isolation at the storage engine layer.'],
+            ['Scoped Developer API', 'Date-versioned REST endpoints with OpenAPI 3.1 docs.']
+          ],
+          stack: ['TypeScript', 'React', 'Zero Trust', 'CI/CD'],
+          benchmarks: [
+            ['Security Review', '11 weeks → 3 weeks (3.4x faster)'],
+            ['AuthZ Check', '190ms → < 45ms']
+          ]
+        }
+      };
+
+      function renderStudy(key) {
+        var s = studies[key] || studies.fintech;
+        document.getElementById('cs-badge').textContent = s.badge;
+        document.getElementById('cs-title').textContent = s.title;
+        document.getElementById('cs-overview').textContent = s.overview;
+        document.getElementById('cs-ux').textContent = s.ux;
+
+        document.getElementById('cs-kpis').innerHTML = s.kpis.map(function (k) {
+          return '<div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-0.5"><span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">' + k[0] + '</span><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">' + k[1] + '</span></div>';
+        }).join('');
+
+        document.getElementById('cs-problems').innerHTML = s.problems.map(function (p) {
+          return '<article class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1"><h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + p[0] + '</h3><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + p[1] + '</p></article>';
+        }).join('');
+
+        document.getElementById('cs-arch').innerHTML = s.arch.map(function (a) {
+          return '<div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1"><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">' + a[0] + '</span><h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + a[1] + '</h3><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + a[2] + '</p></div>';
+        }).join('');
+
+        document.getElementById('cs-modules').innerHTML = s.modules.map(function (m) {
+          return '<article class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1"><h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + m[0] + '</h3><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + m[1] + '</p></article>';
+        }).join('');
+
+        document.getElementById('cs-stack').innerHTML = s.stack.map(function (st) {
+          return '<span class="px-2.5 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">' + st + '</span>';
+        }).join('');
+
+        document.getElementById('cs-benchmarks').innerHTML = s.benchmarks.map(function (b) {
+          return '<div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1"><span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">' + b[0] + '</span><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">' + b[1] + '</span></div>';
+        }).join('');
+
+        document.querySelectorAll('.cs-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-study') === key;
+          btn.className = active
+            ? 'cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-primary bg-primary text-on-primary'
+            : 'cs-tab px-2.5 py-1.5 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant';
+        });
+
+        window.location.hash = key;
+      }
+
+      function currentKey() {
+        var h = (window.location.hash || '').replace('#', '').toLowerCase();
+        return studies[h] ? h : 'fintech';
+      }
+
+      document.querySelectorAll('.cs-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderStudy(btn.getAttribute('data-study'));
+        });
+      });
+
+      document.getElementById('cs-prev').addEventListener('click', function () {
+        var idx = order.indexOf(currentKey());
+        renderStudy(order[(idx - 1 + order.length) % order.length]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('cs-next').addEventListener('click', function () {
+        var idx = order.indexOf(currentKey());
+        renderStudy(order[(idx + 1) % order.length]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderStudy(currentKey());
+    })();
+  </script>
+
+
+</body></html>

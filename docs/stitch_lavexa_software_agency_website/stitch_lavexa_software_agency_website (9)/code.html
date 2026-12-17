@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVEXA — Home (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes lavexa-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-scroll-in { from { opacity: 0.72; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-marquee-left { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+    @keyframes lavexa-marquee-right { 0% { transform: translate3d(-50%, 0, 0); } 100% { transform: translate3d(0, 0, 0); } }
+    @keyframes lavexa-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .lavexa-reveal { animation: lavexa-rise 400ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-scroll.lavexa-in { animation: lavexa-scroll-in 440ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-delay-1 { animation-delay: 80ms; }
+    .lavexa-delay-2 { animation-delay: 160ms; }
+    .lavexa-delay-3 { animation-delay: 240ms; }
+    .lavexa-marquee-mask { mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+    .lavexa-marquee-track-left { display: flex; width: max-content; animation: lavexa-marquee-left 28s linear infinite; will-change: transform; }
+    .lavexa-marquee-track-right { display: flex; width: max-content; animation: lavexa-marquee-right 32s linear infinite; will-change: transform; }
+    .lavexa-caret { display: inline-block; width: 2px; height: 0.88em; background-color: currentColor; vertical-align: -0.06em; margin-left: 2px; animation: lavexa-caret 950ms steps(1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .lavexa-reveal, .lavexa-scroll.lavexa-in { animation: none; opacity: 1; transform: none; }
+      .lavexa-marquee-track-left, .lavexa-marquee-track-right { animation: none; }
+      .lavexa-caret { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Mobile Header Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+      <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-2.5 text-on-surface">
+        <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="../start-project-mobile/StartProjectMobile.html" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Start Project</a>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-3 flex flex-col gap-2">
+      <a href="../home-mobile/HomeMobile.html" aria-current="page" class="font-label text-label-lg text-primary py-1" data-design-text-token="label-lg">Home</a>
+      <a href="../services-mobile/ServicesMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Services</a>
+      <a href="../industries-mobile/IndustriesMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Industries</a>
+      <a href="../about-mobile/AboutMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">About</a>
+      <a href="../careers-mobile/CareersMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Careers</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-gutter-lg">
+      <canvas id="hero-constellation" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="relative z-10 flex flex-col gap-gutter-lg">
+        <div class="lavexa-reveal">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-variant text-primary border border-primary font-mono text-mono-sm">
+            <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
+            </span>
+            <span data-design-text-token="mono-sm">HIGH-INTEGRITY SYSTEMS</span>
+          </span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance lavexa-reveal lavexa-delay-1">
+          We engineer software that survives contact with <span class="text-primary"><span id="lavexa-typewriter">the real world.</span><span class="lavexa-caret" aria-hidden="true"></span></span>
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-variant text-pretty lavexa-reveal lavexa-delay-2" data-design-text-token="body-md">
+          Secure architecture, AI-driven features, and cloud infrastructure — designed, built, and operated by senior engineers who stay accountable after launch.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../start-project-mobile/StartProjectMobile.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Start a Project</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="../services-mobile/ServicesMobile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Explore Services</span>
+          </a>
+        </div>
+
+        <div class="rounded border border-outline-variant bg-surface-container-lowest p-2 lavexa-reveal lavexa-delay-3">
+          <img src="images/image_1.png" alt="LAVEXA deterministic systems blueprint" class="w-full h-48 object-cover rounded-sm">
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Grid (2x2) -->
+    <section class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-gutter-xl grid grid-cols-2 gap-gutter-md">
+      <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+        <span class="font-display text-display-md-mobile text-primary tabular-nums" data-design-text-token="display-md-mobile" data-count-to="12" data-count-suffix="+">12+</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Years Engineering</span>
+      </div>
+      <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+        <span class="font-display text-display-md-mobile text-primary tabular-nums" data-design-text-token="display-md-mobile" data-count-to="85" data-count-suffix="+">85+</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Products Shipped</span>
+      </div>
+      <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+        <span class="font-display text-display-md-mobile text-primary tabular-nums" data-design-text-token="display-md-mobile" data-count-to="40" data-count-suffix="+">40+</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Senior Engineers</span>
+      </div>
+      <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+        <span class="font-display text-display-md-mobile text-primary tabular-nums" data-design-text-token="display-md-mobile" data-count-to="14" data-count-suffix>14</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Countries Served</span>
+      </div>
+    </section>
+
+    <!-- Clients Marquee Section -->
+    <section class="border-b border-outline-variant bg-surface-container-low py-section-sm flex flex-col gap-gutter-md lavexa-scroll">
+      <div class="px-page-margin-mobile flex flex-col gap-1">
+        <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Trusted By Leading Teams</span>
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          Trusted by 85+ Businesses Around the Globe
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="overflow-hidden lavexa-marquee-mask">
+          <div class="lavexa-marquee-track-right gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">MP</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Meridian Pay</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">VL</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Veloce Logistics</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">KH</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Kinetix Health</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">AR</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Apex Retail</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">NC</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Northstar Cloud</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0" aria-hidden="true">
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">MP</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Meridian Pay</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">VL</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Veloce Logistics</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">KH</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Kinetix Health</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">AR</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Apex Retail</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">NC</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Northstar Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-hidden lavexa-marquee-mask">
+          <div class="lavexa-marquee-track-right gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">VB</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Veridian Bio</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">CA</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Cortex AI</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">BS</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Beacon SaaS</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">SE</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Solstice Energy</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm" aria-hidden="true">VO</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Vector Ops</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0" aria-hidden="true">
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">VB</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Veridian Bio</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">CA</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Cortex AI</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">BS</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Beacon SaaS</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">SE</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Solstice Energy</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-2.5 px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-7 h-7 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm">VO</span>
+                <span class="font-title text-title-md text-on-surface whitespace-nowrap">Vector Ops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domains -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md lavexa-scroll">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Domains We Serve</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+        Built for industries where downtime isn&#39;t an option.
+      </h2>
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <a href="../industries-mobile/IndustriesMobile.html" class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">FinTech &amp; Payments</span>
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="../industries-mobile/IndustriesMobile.html" class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Healthcare &amp; Life Sciences</span>
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="../industries-mobile/IndustriesMobile.html" class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Logistics &amp; Supply Chain</span>
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="../industries-mobile/IndustriesMobile.html" class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">B2B SaaS &amp; Platforms</span>
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+      <a href="../industries-mobile/IndustriesMobile.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 pt-1" data-design-text-token="label-lg">
+        <span>View all 6 industries</span>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- How We Engineer -->
+    <section class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md lavexa-scroll">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// How We Engineer</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+        A disciplined delivery process, not a guessing game.
+      </h2>
+      <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+        Every engagement follows the same rigorous lifecycle, built to de-risk decisions before code is written.
+      </p>
+
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <article class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-1.5">
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Phase 01</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Discover &amp; Architect</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            We map business goals, constraints, and risk surface into a system design you can challenge and approve.
+          </p>
+        </article>
+
+        <article class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-1.5">
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Phase 02</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Design &amp; Prototype</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Interface flows and technical proofs-of-concept are validated with real stakeholders before full build begins.
+          </p>
+        </article>
+
+        <article class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-1.5">
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Phase 03</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Build &amp; Integrate</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Senior pods ship in short, demoable cycles with continuous integration, automated testing, and weekly visibility.
+          </p>
+        </article>
+
+        <article class="p-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-1.5">
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Phase 04</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Launch &amp; Scale</h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            We stay through launch and beyond, monitoring, hardening, and evolving the system under real load.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md lavexa-scroll">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Capabilities Matrix</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Comprehensive Product Engineering</h2>
+
+      <div class="grid grid-cols-1 gap-gutter-md">
+        <article class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-2">
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Application Engineering</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Scalable SaaS platforms, enterprise portals, and native iOS/Android apps.</p>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">SaaS · React · Node.js · iOS/Android</span>
+        </article>
+        <article class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-2">
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">AI &amp; Intelligent Automation</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Production Generative AI, RAG pipelines, and workflow automation.</p>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Generative AI · LLMs · Python</span>
+        </article>
+        <article class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-2">
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cloud &amp; DevOps Infrastructure</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">High-availability AWS, Terraform IaC, Docker, and CI/CD pipelines.</p>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">AWS · Terraform · Docker · CI/CD</span>
+        </article>
+        <article class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-2">
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Secure-by-Design Software</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Zero Trust architecture, SecOps, pen-testing, and compliance hardening.</p>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Zero Trust · SecOps · Compliance</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case-studies" class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md lavexa-scroll">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Case Studies</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Proven Outcomes Across Every Domain</h2>
+
+      <div class="grid grid-cols-1 gap-gutter-md">
+        <!-- 01 FinTech & Payments -->
+        <a href="../case-studies-mobile/CaseStudiesMobile.html#fintech" class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">FinTech &amp; Payments · Secure-by-Design</span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Real-Time Treasury Clearing &amp; PCI-DSS Ledger Engine</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface">Challenge:</strong> 18-hour batch reconciliation lags. <strong class="text-on-surface">Solution:</strong> Immutable event-sourced ledger with HSM Zero-Trust signing.</p>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">99.99% Accuracy · &lt;120ms</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">5-Page Dossier →</span>
+          </div>
+        </a>
+
+        <!-- 02 Healthcare & Life Sciences -->
+        <a href="../case-studies-mobile/CaseStudiesMobile.html#healthcare" class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Healthcare · AI &amp; Automation</span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">HIPAA-Compliant HL7/FHIR Diagnostic Triage Pipeline</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface">Challenge:</strong> Manual pathology routing across EHRs. <strong class="text-on-surface">Solution:</strong> Grounded clinical NLP with PII redaction and FHIR sync.</p>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">54% Faster · 38 Clinics</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">5-Page Dossier →</span>
+          </div>
+        </a>
+
+        <!-- 03 Logistics & Supply Chain -->
+        <a href="../case-studies-mobile/CaseStudiesMobile.html#logistics" class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Logistics · Cloud &amp; DevOps</span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cold-Chain Fleet Telemetry &amp; Multi-Region Dispatch Hub</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface">Challenge:</strong> Sensor drops at peak port load. <strong class="text-on-surface">Solution:</strong> Multi-region AWS Terraform IaC with Kafka stream buffering.</p>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">4.2M Events · 99.98% SLA</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">5-Page Dossier →</span>
+          </div>
+        </a>
+
+        <!-- 04 Retail & E-commerce -->
+        <a href="../case-studies-mobile/CaseStudiesMobile.html#retail" class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Retail &amp; E-commerce · Application Eng</span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">High-Concurrency Headless ERP Inventory Sync Engine</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface">Challenge:</strong> Flash sales oversold stock on 15m ERP polls. <strong class="text-on-surface">Solution:</strong> Event-driven reservation API with Redis edge locking.</p>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">12k req/m · 0% Oversell</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">5-Page Dossier →</span>
+          </div>
+        </a>
+
+        <!-- 05 PropTech & Real Estate -->
+        <a href="../case-studies-mobile/CaseStudiesMobile.html#proptech" class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PropTech · AI &amp; Application Eng</span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Commercial Lease Abstraction &amp; Portfolio Risk Portal</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface">Challenge:</strong> Manual review of 400-page leases. <strong class="text-on-surface">Solution:</strong> Clause-extraction AI with page citations and renewal alerts.</p>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">82% Faster · 1,400+ Leases</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">5-Page Dossier →</span>
+          </div>
+        </a>
+
+        <!-- 06 B2B SaaS & Platforms -->
+        <a href="../case-studies-mobile/CaseStudiesMobile.html#saas" class="p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">B2B SaaS · Secure-by-Design &amp; DevOps</span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Multi-Tenant Enterprise RBAC &amp; Public Developer API</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><strong class="text-on-surface">Challenge:</strong> Deals blocked on SAML SSO and tenant isolation. <strong class="text-on-surface">Solution:</strong> Row-level isolation, SCIM, and SOC 2 compliance gates.</p>
+          <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">3.4x Velocity · SOC 2</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">5-Page Dossier →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Mobile Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-8 flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <div class="inline-flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-label-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">High-integrity product engineering for mission-critical digital systems.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 border-t border-outline-variant pt-4">
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Navigation</span>
+        <a href="../home-mobile/HomeMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Home</a>
+        <a href="../services-mobile/ServicesMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Services</a>
+        <a href="../industries-mobile/IndustriesMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Industries</a>
+        <a href="../about-mobile/AboutMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">About</a>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Contact</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">lavexa.dev</span>
+        <a href="../start-project-mobile/StartProjectMobile.html" class="font-label text-label-md text-primary pt-1" data-design-text-token="label-md">Start a Project →</a>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant pt-4 flex flex-col gap-1">
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies.</span>
+      <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var canvas = document.getElementById('hero-constellation');
+      if (canvas && canvas.getContext && !reducedMotion) {
+        var ctx = canvas.getContext('2d');
+        var parent = canvas.parentElement;
+        var particles = [];
+        var width = 0;
+        var height = 0;
+
+        function resizeCanvas() {
+          if (!parent) return;
+          var rect = parent.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initParticles() {
+          particles = [];
+          for (var i = 0; i < 16; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              r: 1.4 + Math.random() * 1.1
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 69, 50, 0.2)';
+            ctx.fill();
+
+            for (var j = i + 1; j < particles.length; j++) {
+              var q = particles[j];
+              var dx = p.x - q.x;
+              var dy = p.y - q.y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 110) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(0, 69, 50, ' + ((1 - dist / 110) * 0.13).toFixed(3) + ')';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          window.requestAnimationFrame(draw);
+        }
+
+        resizeCanvas();
+        initParticles();
+        window.addEventListener('resize', function () { resizeCanvas(); initParticles(); });
+        window.requestAnimationFrame(draw);
+      }
+
+      var twEl = document.getElementById('lavexa-typewriter');
+      if (twEl && !reducedMotion) {
+        var phrases = ['the real world.', 'production load.', 'global scale.'];
+        var pIdx = 0;
+        var cIdx = phrases[0].length;
+        var deleting = false;
+
+        function tickTypewriter() {
+          var current = phrases[pIdx];
+          if (!deleting) {
+            if (cIdx < current.length) {
+              cIdx++;
+              twEl.textContent = current.slice(0, cIdx);
+              setTimeout(tickTypewriter, 55);
+            } else {
+              deleting = true;
+              setTimeout(tickTypewriter, 2200);
+            }
+          } else {
+            if (cIdx > 0) {
+              cIdx--;
+              twEl.textContent = current.slice(0, cIdx);
+              setTimeout(tickTypewriter, 32);
+            } else {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(tickTypewriter, 320);
+            }
+          }
+        }
+        setTimeout(function () { deleting = true; tickTypewriter(); }, 2400);
+      }
+
+      var counters = document.querySelectorAll('[data-count-to]');
+      if (counters.length && !reducedMotion) {
+        counters.forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count-to'), 10);
+          var suffix = el.getAttribute('data-count-suffix') || '';
+          if (isNaN(target)) return;
+          var start = performance.now();
+          var duration = 850;
+          function step(now) {
+            var progress = Math.min(1, (now - start) / duration);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              el.textContent = target + suffix;
+            }
+          }
+          window.requestAnimationFrame(step);
+        });
+      }
+
+      var scrollSections = document.querySelectorAll('.lavexa-scroll');
+      if (scrollSections.length && 'IntersectionObserver' in window && !reducedMotion) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('lavexa-in');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        scrollSections.forEach(function (sec) { obs.observe(sec); });
+      }
+    })();
+  </script>
+
+
+</body></html>

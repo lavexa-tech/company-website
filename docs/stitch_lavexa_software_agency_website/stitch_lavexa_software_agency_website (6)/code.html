@@ -1,0 +1,781 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVEXA — Case Studies &amp; Engineering Dossiers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-3 text-on-surface">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xl">
+        <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Industries</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        <a href="../careers-desktop/CareersDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Careers</a>
+      </nav>
+
+      <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Start a Project</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Dossier Header & Domain Selector -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop pt-section-sm pb-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-4">
+          <a href="../home-desktop/HomeDesktop.html#case-studies" class="inline-flex items-center gap-2 font-mono text-mono-sm text-primary hover:underline" data-design-text-token="mono-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Home Case Studies</span>
+          </a>
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">5-Page Engineering Dossier · Original LAVEXA Work</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2" role="tablist" aria-label="Select Case Study Domain" id="cs-tabs">
+          <button type="button" data-study="fintech" class="cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-primary bg-primary text-on-primary transition-colors duration-state-change">01 · FinTech &amp; Payments</button>
+          <button type="button" data-study="healthcare" class="cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary transition-colors duration-state-change">02 · Healthcare</button>
+          <button type="button" data-study="logistics" class="cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary transition-colors duration-state-change">03 · Logistics</button>
+          <button type="button" data-study="retail" class="cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary transition-colors duration-state-change">04 · Retail &amp; E-commerce</button>
+          <button type="button" data-study="proptech" class="cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary transition-colors duration-state-change">05 · PropTech</button>
+          <button type="button" data-study="saas" class="cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary transition-colors duration-state-change">06 · B2B SaaS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 01: Executive Overview & Business Context -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm" id="cs-badge">PAGE 01 / 05 · FINTECH &amp; PAYMENTS · SECURE-BY-DESIGN</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm" id="cs-meta">TIMELINE: 16 WEEKS · POD: 6 SENIOR ENGINEERS</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-8 flex flex-col gap-4">
+            <h1 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md" id="cs-title">
+              Real-Time Treasury Clearing &amp; PCI-DSS Ledger Engine
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg" id="cs-overview">
+              A B2B commercial treasury clearing house engaged LAVEXA to replace a brittle overnight batch settlement pipeline with an immutable, real-time double-entry ledger capable of sub-second finality and continuous PCI-DSS Level 1 auditability.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1" id="cs-services">
+              <span class="px-2.5 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Secure-by-Design Software</span>
+              <span class="px-2.5 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Application Engineering</span>
+            </div>
+          </div>
+
+          <div class="col-span-4 rounded border border-outline-variant bg-surface-container-lowest p-6 flex flex-col gap-4">
+            <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Engagement Objectives</span>
+            <ul class="flex flex-col gap-2.5" id="cs-objectives">
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><span class="material-symbols-outlined text-primary text-[16px] mt-0.5" aria-hidden="true">check_circle</span><span>Eliminate 18-hour T+1 settlement reconciliation windows.</span></li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><span class="material-symbols-outlined text-primary text-[16px] mt-0.5" aria-hidden="true">check_circle</span><span>Guarantee cryptographic immutability on every ledger mutation.</span></li>
+              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><span class="material-symbols-outlined text-primary text-[16px] mt-0.5" aria-hidden="true">check_circle</span><span>Pass external PCI-DSS &amp; SOC 2 audits with zero findings.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-md" id="cs-kpis">
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">99.99%</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Settlement Accuracy</span>
+          </div>
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">&lt;120ms</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">p95 Ledger Write</span>
+          </div>
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">0</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Audit Exceptions</span>
+          </div>
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">$4.8B</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Annualized Volume</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 02: Problem Statement & Technical Discovery -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 02 / 05 · Problem Statement &amp; Discovery</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Legacy Bottlenecks &amp; Risk Assessment</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg" id="cs-problems">
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2.5">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">BOTTLENECK 01</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Overnight Batch Reconciliation</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">CSV exports between banking rails and internal SQL tables created 18-hour blind spots where treasury ops could not verify liquidity.</p>
+          </article>
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2.5">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">BOTTLENECK 02</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mutable Balance Rows</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Direct UPDATE statements on account balances prevented deterministic replay and forced manual forensic reconstruction during audits.</p>
+          </article>
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2.5">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">BOTTLENECK 03</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fragmented Webhook Retries</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Missing idempotency keys caused duplicate payout triggers whenever downstream partner gateways timed out under load.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 03: System Architecture & UX/UI Design -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 03 / 05 · Architecture &amp; Design</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">4-Tier System Blueprint &amp; Interface Decisions</h2>
+        </div>
+
+        <!-- 4-Tier Architecture Flow -->
+        <div class="grid grid-cols-4 gap-gutter-md" id="cs-arch">
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">01 · INGESTION</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zero-Trust Edge</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">mTLS termination, HMAC payload verification, and strict idempotency-key deduplication.</p>
+          </div>
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">02 · CORE ENGINE</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Event-Sourced Ledger</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Append-only double-entry journal with serializable isolation and HSM cryptographic signing.</p>
+          </div>
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">03 · SETTLEMENT</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Async Rail Router</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dead-lettered outbox workers dispatching ACH, FedNow, and SWIFT confirmations.</p>
+          </div>
+          <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">04 · OBSERVABILITY</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Audit &amp; Telemetry</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Real-time OpenTelemetry traces, tamper-evident WORM logs, and anomaly alerts.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-lg">
+          <div class="p-6 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">UX &amp; Interface Architecture</span>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md" id="cs-ux">
+              Designed a high-contrast Treasury Operations Console with tabular-numeral balance ledgers, instant exception drill-downs, and one-click cryptographic proof export for compliance officers.
+            </p>
+          </div>
+          <div class="p-6 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">Security &amp; Compliance Controls</span>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md" id="cs-security">
+              Enforced AWS KMS/HSM envelope encryption, isolated VPC private subnets for cardholder/ledger data, automated dependency SBOM scanning, and role-scoped dual-approval workflows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 04: Engineering Implementation & Tech Stack -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 04 / 05 · Engineering Implementation</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Core Modules, DevOps Pipeline &amp; Stack</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-lg" id="cs-modules">
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Double-Entry Posting Engine</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Atomic PostgreSQL transactions enforcing sum(debits) === sum(credits) at the database constraint layer with zero floating-point arithmetic.</p>
+          </article>
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Idempotent Outbox Dispatcher</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Transactional outbox pattern guaranteeing at-least-once webhook delivery with exponential backoff and deterministic replay.</p>
+          </article>
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Terraform Multi-AZ Hardening</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Declarative AWS ECS Fargate + Aurora Multi-AZ deployment with automated blue/green canary rollbacks on p95 latency regression.</p>
+          </article>
+          <article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Automated Chaos &amp; Load Suite</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Continuous k6 load tests simulating 5x peak clearing bursts and synthetic network partitions before every production release.</p>
+          </article>
+        </div>
+
+        <div class="p-5 rounded bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <span class="font-mono text-mono-sm text-on-surface uppercase" data-design-text-token="mono-sm">Production Tech Stack</span>
+          <div class="flex flex-wrap gap-2" id="cs-stack">
+            <span class="px-3 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Node.js / TypeScript</span>
+            <span class="px-3 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">PostgreSQL</span>
+            <span class="px-3 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">AWS KMS / HSM</span>
+            <span class="px-3 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Terraform</span>
+            <span class="px-3 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">React</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 05: Production Outcomes, Benchmarks & Roadmap -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">PAGE 05 / 05 · Outcomes &amp; Roadmap</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Before vs. After Benchmarks &amp; Phase-2 Evolution</h2>
+        </div>
+
+        <div class="overflow-hidden rounded border border-outline-variant bg-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th class="px-5 py-3.5 font-mono text-mono-sm text-on-surface uppercase" data-design-text-token="mono-sm">Metric</th>
+                <th class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">Before LAVEXA</th>
+                <th class="px-5 py-3.5 font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">After LAVEXA</th>
+              </tr>
+            </thead>
+            <tbody id="cs-benchmarks" class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-5 py-3.5 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Reconciliation Latency</td>
+                <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 hours (T+1 batch)</td>
+                <td class="px-5 py-3.5 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">&lt; 120ms real-time finality</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Manual Audit Prep</td>
+                <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 weeks / quarter</td>
+                <td class="px-5 py-3.5 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Instant cryptographic export</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Duplicate Payout Incidents</td>
+                <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4–6 / quarter</td>
+                <td class="px-5 py-3.5 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">0 (100% idempotent)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="flex items-center gap-3">
+            <button type="button" id="cs-prev" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Previous Case Study</span>
+            </button>
+            <button type="button" id="cs-next" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:border-primary transition-colors duration-state-change">
+              <span>Next Case Study</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+          <a href="../start-project-desktop/StartProjectDesktop.html" class="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Build a Similar System</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-sm grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-4 flex flex-col gap-3">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+          <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          High-integrity product engineering for founders and teams building mission-critical digital systems.
+        </p>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Company</span>
+        <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Home</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">About</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Industries</a>
+        <a href="../start-project-desktop/StartProjectDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Contact</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Services</span>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Application Engineering</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">AI &amp; Automation</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Cloud &amp; DevOps</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Secure Systems</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Contact</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Global Engineering Pods</span>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-4 flex items-center justify-between">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies. All rights reserved.</span>
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var order = ['fintech', 'healthcare', 'logistics', 'retail', 'proptech', 'saas'];
+      var studies = {
+        fintech: {
+          badge: 'PAGE 01 / 05 · FINTECH & PAYMENTS · SECURE-BY-DESIGN',
+          meta: 'TIMELINE: 16 WEEKS · POD: 6 SENIOR ENGINEERS',
+          title: 'Real-Time Treasury Clearing & PCI-DSS Ledger Engine',
+          overview: 'A B2B commercial treasury clearing house engaged LAVEXA to replace a brittle overnight batch settlement pipeline with an immutable, real-time double-entry ledger capable of sub-second finality and continuous PCI-DSS Level 1 auditability.',
+          services: ['Secure-by-Design Software', 'Application Engineering'],
+          objectives: [
+            'Eliminate 18-hour T+1 settlement reconciliation windows.',
+            'Guarantee cryptographic immutability on every ledger mutation.',
+            'Pass external PCI-DSS & SOC 2 audits with zero findings.'
+          ],
+          kpis: [
+            ['99.99%', 'Settlement Accuracy'],
+            ['<120ms', 'p95 Ledger Write'],
+            ['0', 'Audit Exceptions'],
+            ['$4.8B', 'Annualized Volume']
+          ],
+          problems: [
+            ['Overnight Batch Reconciliation', 'CSV exports between banking rails and internal SQL tables created 18-hour blind spots where treasury ops could not verify liquidity.'],
+            ['Mutable Balance Rows', 'Direct UPDATE statements on account balances prevented deterministic replay and forced manual forensic reconstruction during audits.'],
+            ['Fragmented Webhook Retries', 'Missing idempotency keys caused duplicate payout triggers whenever downstream partner gateways timed out under load.']
+          ],
+          arch: [
+            ['01 · INGESTION', 'Zero-Trust Edge', 'mTLS termination, HMAC payload verification, and strict idempotency-key deduplication.'],
+            ['02 · CORE ENGINE', 'Event-Sourced Ledger', 'Append-only double-entry journal with serializable isolation and HSM cryptographic signing.'],
+            ['03 · SETTLEMENT', 'Async Rail Router', 'Dead-lettered outbox workers dispatching ACH, FedNow, and SWIFT confirmations.'],
+            ['04 · OBSERVABILITY', 'Audit & Telemetry', 'Real-time OpenTelemetry traces, tamper-evident WORM logs, and anomaly alerts.']
+          ],
+          ux: 'Designed a high-contrast Treasury Operations Console with tabular-numeral balance ledgers, instant exception drill-downs, and one-click cryptographic proof export for compliance officers.',
+          security: 'Enforced AWS KMS/HSM envelope encryption, isolated VPC private subnets for ledger data, automated dependency SBOM scanning, and role-scoped dual-approval workflows.',
+          modules: [
+            ['Double-Entry Posting Engine', 'Atomic PostgreSQL transactions enforcing sum(debits) === sum(credits) at the database constraint layer with zero floating-point arithmetic.'],
+            ['Idempotent Outbox Dispatcher', 'Transactional outbox pattern guaranteeing at-least-once webhook delivery with exponential backoff and deterministic replay.'],
+            ['Terraform Multi-AZ Hardening', 'Declarative AWS ECS Fargate + Aurora Multi-AZ deployment with automated blue/green canary rollbacks on p95 latency regression.'],
+            ['Automated Chaos & Load Suite', 'Continuous k6 load tests simulating 5x peak clearing bursts and synthetic network partitions before every production release.']
+          ],
+          stack: ['Node.js / TypeScript', 'PostgreSQL', 'AWS KMS / HSM', 'Terraform', 'React'],
+          benchmarks: [
+            ['Reconciliation Latency', '18 hours (T+1 batch)', '< 120ms real-time finality'],
+            ['Manual Audit Prep', '3 weeks / quarter', 'Instant cryptographic export'],
+            ['Duplicate Payout Incidents', '4–6 / quarter', '0 (100% idempotent)']
+          ]
+        },
+        healthcare: {
+          badge: 'PAGE 01 / 05 · HEALTHCARE & LIFE SCIENCES · AI & AUTOMATION',
+          meta: 'TIMELINE: 14 WEEKS · POD: 5 SENIOR ENGINEERS',
+          title: 'HIPAA-Compliant HL7/FHIR Diagnostic Triage Pipeline',
+          overview: 'A multi-hospital pathology and diagnostic network partnered with LAVEXA to automate clinical referral intake, de-identify unstructured lab documents, and route priority cases across 38 connected clinics.',
+          services: ['AI & Intelligent Automation', 'Secure-by-Design Software'],
+          objectives: [
+            'Cut manual referral triage turnaround by more than 50%.',
+            'Maintain 100% clinician-in-the-loop sign-off on every AI extraction.',
+            'Enforce strict HIPAA BAA isolation with zero third-party LLM data retention.'
+          ],
+          kpis: [
+            ['54%', 'Faster Triage'],
+            ['100%', 'HIPAA Audit Trail'],
+            ['38', 'Clinics Connected'],
+            ['99.4%', 'Extraction Precision']
+          ],
+          problems: [
+            ['Unstructured Fax & PDF Referrals', 'Over 65% of incoming pathology orders arrived as scanned PDFs requiring manual re-keying into hospital EHRs.'],
+            ['Disconnected EHR Schemas', 'Legacy HL7 v2 feeds clashed with modern FHIR R4 endpoints across regional clinic acquisitions.'],
+            ['Zero PII Redaction Guardrails', 'Off-the-shelf AI tools posed unacceptable PHI leakage risks without deterministic pre-processing redaction.']
+          ],
+          arch: [
+            ['01 · INGESTION', 'PHI Redaction Gate', 'Deterministic NER scrubbing removes patient identifiers before any model inference.'],
+            ['02 · INTELLIGENCE', 'Grounded Clinical NLP', 'Private VPC LLM extraction anchored to SNOMED-CT and ICD-10 ontologies with confidence scores.'],
+            ['03 · INTEROP', 'HL7/FHIR Adapter', 'Bi-directional FHIR R4 & HL7 v2 message broker with schema validation and dead-letter queues.'],
+            ['04 · GOVERNANCE', 'Clinician Review Queue', 'Immutable audit log recording every human-in-the-loop approval and edit.']
+          ],
+          ux: 'Built a split-pane Triage Workbench showing the original referral document alongside extracted structured fields with color-coded confidence badges and keyboard-first clinician sign-off.',
+          security: 'Deployed inside a HIPAA-eligible AWS VPC with zero external model egress, KMS customer-managed keys, and automated BAA compliance telemetry.',
+          modules: [
+            ['PHI De-Identification Proxy', 'Sub-50ms Python NER pipeline masking names, MRNs, and DOBs with reversible vault tokens.'],
+            ['Ontology Grounding Engine', 'Validates every extracted diagnosis against live ICD-10 and LOINC dictionaries before EHR writeback.'],
+            ['FHIR R4 Bidirectional Sync', 'Handles DiagnosticReport and ServiceRequest resources with automatic retry and conflict resolution.'],
+            ['Clinician Override Telemetry', 'Captures human corrections to continuously evaluate prompt precision without training on raw PHI.']
+          ],
+          stack: ['Python', 'Private LLMs', 'HL7 / FHIR R4', 'React', 'AWS SecOps'],
+          benchmarks: [
+            ['Referral Triage Time', '24 mins / case', '11 mins / case (54% faster)'],
+            ['Manual EHR Re-keying', '100% manual', 'Exception-only (< 6%)'],
+            ['PHI Audit Traceability', 'Partial logs', '100% immutable event trail']
+          ]
+        },
+        logistics: {
+          badge: 'PAGE 01 / 05 · LOGISTICS & SUPPLY CHAIN · CLOUD & DEVOPS',
+          meta: 'TIMELINE: 12 WEEKS · POD: 5 SENIOR ENGINEERS',
+          title: 'Cold-Chain Fleet Telemetry & Multi-Region Dispatch Hub',
+          overview: 'A national cold-chain freight carrier engaged LAVEXA to re-architect its single-region IoT ingestion pipeline into an active-active multi-region AWS platform handling 4.2M daily thermal and GPS sensor events.',
+          services: ['Cloud & DevOps Infrastructure', 'Application Engineering'],
+          objectives: [
+            'Eliminate sensor packet loss during peak port and highway congestion.',
+            'Deliver real-time temperature excursion alerts within 5 seconds.',
+            'Reduce runaway cloud compute costs through deterministic autoscaling.'
+          ],
+          kpis: [
+            ['4.2M', 'Daily Sensor Events'],
+            ['99.98%', 'Uptime SLA'],
+            ['31%', 'Lower Cloud Spend'],
+            ['<4.5s', 'Alert Latency']
+          ],
+          problems: [
+            ['Single-Region Bottlenecks', 'All North American fleet gateways terminated in one AWS region, causing cascading timeouts during regional spikes.'],
+            ['Unbuffered Ingestion', 'Direct HTTP writes to relational tables dropped 8% of telemetry packets when database CPU saturated.'],
+            ['Manual Server Provisioning', 'Snowflake EC2 instances drifted from staging, making disaster recovery drills unreliable.']
+          ],
+          arch: [
+            ['01 · EDGE', 'Geo-Routed MQTT/HTTP', 'Route53 latency-based routing into regional API Gateways across us-east and us-west.'],
+            ['02 · STREAM', 'Kafka Event Buffer', 'Partitioned MSK topics absorbing 10x burst spikes with zero packet loss.'],
+            ['03 · COMPUTE', 'EKS Spot + Karpenter', 'Kubernetes stream processors scaling dynamically on consumer lag metrics.'],
+            ['04 · STORAGE', 'Timescale & S3 Parquet', 'Hot 30-day operational queries paired with compressed S3 cold-chain compliance archives.']
+          ],
+          ux: 'Created a live Fleet Dispatch Map with thermal excursion heatmaps, route-replay timelines, and one-click FDA/FSMA temperature compliance certificates.',
+          security: 'Implemented X.509 mutual-TLS device certificates per truck gateway, automated IAM least-privilege policies via Terraform, and encrypted Kafka brokers.',
+          modules: [
+            ['Terraform Multi-Region IaC', 'Modular Terraform stacks provisioning identical VPCs, MSK clusters, and EKS nodes across two regions.'],
+            ['Excursion Rule Engine', 'Stateful Flink/stream workers detecting sustained thermal drift while filtering transient door-open spikes.'],
+            ['Karpenter Cost Optimizer', 'Right-sizes Spot and Graviton worker nodes in real time, cutting compute spend by 31%.'],
+            ['GitOps CI/CD Pipeline', 'ArgoCD + GitHub Actions with automated smoke tests and zero-downtime rolling upgrades.']
+          ],
+          stack: ['AWS', 'Terraform', 'Docker / EKS', 'Kafka', 'CI/CD'],
+          benchmarks: [
+            ['Telemetry Packet Loss', '8.2% at peak', '0.00% (buffered MSK)'],
+            ['Monthly Cloud Spend', 'Baseline 100%', '31% reduction'],
+            ['Region Failover Time', '4+ hours manual', '< 90 seconds automated']
+          ]
+        },
+        retail: {
+          badge: 'PAGE 01 / 05 · RETAIL & E-COMMERCE · APPLICATION ENGINEERING',
+          meta: 'TIMELINE: 12 WEEKS · POD: 5 SENIOR ENGINEERS',
+          title: 'High-Concurrency Headless ERP Inventory Sync Engine',
+          overview: 'An omnichannel home-goods retailer with 140+ stores and high-volume flash sales partnered with LAVEXA to eliminate overselling and modernize a slow monolithic checkout into a sub-second headless engine.',
+          services: ['Application Engineering', 'Cloud & DevOps Infrastructure'],
+          objectives: [
+            'Eliminate oversell cancellations during 12,000+ req/min flash drops.',
+            'Replace 15-minute ERP batch polling with real-time stock reservation.',
+            'Bring p95 checkout latency under 400ms globally.'
+          ],
+          kpis: [
+            ['12k/m', 'Peak Requests'],
+            ['0%', 'Oversell Rate'],
+            ['380ms', 'p95 Checkout'],
+            ['+19%', 'Checkout Conversion']
+          ],
+          problems: [
+            ['15-Minute ERP Polling Lag', 'Storefront stock counts lagged behind warehouse and POS sales, causing thousands of cancelled orders per drop.'],
+            ['Database Row Contention', 'Popular SKUs locked PostgreSQL rows during checkout, stalling unrelated shoppers.'],
+            ['Coupled Monolith', 'Frontend promotions required full backend deploys, slowing merchandising velocity.']
+          ],
+          arch: [
+            ['01 · STOREFRONT', 'Headless React Edge', 'Edge-cached product catalog with optimistic cart state and instant stock badges.'],
+            ['02 · RESERVATION', 'Redis Lua Edge Lock', 'Atomic 10-minute inventory holds executed in < 5ms without relational DB locks.'],
+            ['03 · ERP BRIDGE', 'CDC Event Sync', 'Debezium change-data-capture streaming warehouse and POS adjustments in real time.'],
+            ['04 · CHECKOUT', 'Idempotent Payment Core', 'Multi-PSP failover router handling Stripe and Adyen with zero double-charges.']
+          ],
+          ux: 'Crafted a frictionless single-page checkout with real-time store-pickup availability, saved payment tokens, and instant stock-hold countdowns.',
+          security: 'Enforced PCI SAQ-A tokenization, rate-limiting bot protection at the CDN edge, and signed webhook verification across all payment providers.',
+          modules: [
+            ['Atomic Redis Stock Locker', 'Lua-scripted inventory decrements preventing race conditions across concurrent flash-sale carts.'],
+            ['ERP Change-Data-Capture', 'Streams warehouse pick/pack updates to the storefront within 800ms of barcode scan.'],
+            ['Headless React Storefront', 'Server-rendered product pages achieving 98 Lighthouse Performance scores on mobile.'],
+            ['Multi-PSP Circuit Breaker', 'Automatically routes transactions to backup payment gateways if primary PSP latency spikes.']
+          ],
+          stack: ['React', 'Node.js', 'Redis', 'Docker', 'AWS'],
+          benchmarks: [
+            ['Flash-Sale Oversell Rate', '6.4% cancelled', '0.0% (atomic holds)'],
+            ['p95 Checkout Latency', '2.4 seconds', '380ms'],
+            ['Inventory Sync Delay', '15 minutes', '< 1 second']
+          ]
+        },
+        proptech: {
+          badge: 'PAGE 01 / 05 · PROPTECH & REAL ESTATE · AI & APPLICATION ENG',
+          meta: 'TIMELINE: 14 WEEKS · POD: 5 SENIOR ENGINEERS',
+          title: 'Commercial Lease Abstraction & Portfolio Risk Portal',
+          overview: 'A commercial REIT managing 1,400+ retail and industrial leases engaged LAVEXA to automate 400-page lease abstraction with page-level citation traceability and geospatial portfolio risk analytics.',
+          services: ['AI & Intelligent Automation', 'Application Engineering'],
+          objectives: [
+            'Reduce legal and asset-manager lease review time by over 75%.',
+            'Guarantee 100% source-page citation traceability for every extracted clause.',
+            'Surface upcoming renewal cliffs and CAM escalation anomalies across regions.'
+          ],
+          kpis: [
+            ['82%', 'Less Review Time'],
+            ['1,400+', 'Leases Indexed'],
+            ['100%', 'Citation Traceability'],
+            ['$2.1M', 'Recovered CAM Leakage']
+          ],
+          problems: [
+            ['400-Page PDF Bottlenecks', 'Asset managers spent 6+ hours per lease manually hunting for co-tenancy, CAM cap, and renewal notice clauses.'],
+            ['Unverifiable AI Summaries', 'Generic summarizers hallucinated rent-escalation formulas without linking back to exact contract pages.'],
+            ['Spreadsheet Silos', 'Portfolio-wide renewal exposure lived in disconnected Excel workbooks across regional teams.']
+          ],
+          arch: [
+            ['01 · INGESTION', 'OCR & Layout Parser', 'Preserves tables, amendments, and exhibit hierarchies from multi-decade scanned leases.'],
+            ['02 · EXTRACTION', 'Cited Clause RAG', 'Extracts 48 structured commercial fields with bounding-box coordinates on the source PDF.'],
+            ['03 · ANALYTICS', 'Portfolio Risk Engine', 'Computes weighted average lease term (WALT) and CAM variance across PostgreSQL/PostGIS.'],
+            ['04 · PORTAL', 'Geospatial Workbench', 'Interactive map + PDF side-by-side verifier with automated 180-day renewal alerts.']
+          ],
+          ux: 'Built a dual-pane Lease Verifier where clicking any extracted rent escalation or CAM cap jumps directly to the highlighted bounding box on the original scanned lease page.',
+          security: 'Isolated tenant document buckets with KMS encryption, strict role-based access per fund, and zero external model training on proprietary lease terms.',
+          modules: [
+            ['Bounding-Box Citation Linker', 'Maps every LLM-extracted value to exact PDF page and coordinate polygons for instant legal audit.'],
+            ['Amendment Diff Resolver', 'Automatically reconciles 1st–5th lease amendments to compute the currently active rent schedule.'],
+            ['PostGIS Portfolio Map', 'Visualizes regional tenant concentration, WALT risk, and upcoming lease expirations.'],
+            ['Automated Renewal Alerts', 'Dispatches Slack and email digests 180/90/60 days before notice deadlines expire.']
+          ],
+          stack: ['React', 'Python', 'Generative AI', 'PostgreSQL / PostGIS', 'AWS'],
+          benchmarks: [
+            ['Lease Abstraction Time', '6.5 hours / lease', '1.1 hours / lease (82% faster)'],
+            ['Citation Verification', 'Manual page search', '1-click bounding-box jump'],
+            ['CAM Billing Leakage', 'Undetected', '$2.1M recovered in Year 1']
+          ]
+        },
+        saas: {
+          badge: 'PAGE 01 / 05 · B2B SAAS & PLATFORMS · SECURE-BY-DESIGN & DEVOPS',
+          meta: 'TIMELINE: 15 WEEKS · POD: 6 SENIOR ENGINEERS',
+          title: 'Multi-Tenant Enterprise RBAC & Public Developer API',
+          overview: 'A fast-growing B2B workforce compliance SaaS partnered with LAVEXA to unblock Fortune 500 enterprise deals by implementing row-level tenant isolation, SAML 2.0 / SCIM provisioning, and a versioned developer API.',
+          services: ['Secure-by-Design Software', 'Application Engineering', 'Cloud & DevOps Infrastructure'],
+          objectives: [
+            'Pass Fortune 500 security reviews and achieve SOC 2 Type II certification.',
+            'Deliver SAML 2.0 SSO and automated SCIM directory sync.',
+            'Launch a versioned public REST & Webhook API with scoped tenant keys.'
+          ],
+          kpis: [
+            ['3.4x', 'Enterprise Deal Velocity'],
+            ['SOC 2', 'Type II Passed'],
+            ['<45ms', 'AuthZ Check'],
+            ['99.99%', 'API Availability']
+          ],
+          problems: [
+            ['Shared-Table Data Risk', 'Missing database-level tenant enforcement meant application bugs could expose cross-tenant records.'],
+            ['Manual User Onboarding', 'IT admins had to manually invite and de-provision thousands of employees without Okta/Entra SCIM.'],
+            ['Unversioned Partner Integrations', 'Breaking payload changes broke customer ERP integrations without deprecation windows.']
+          ],
+          arch: [
+            ['01 · IDENTITY', 'SAML 2.0 & SCIM Hub', 'Okta, Microsoft Entra, and Google Workspace SSO with automated group-to-role mapping.'],
+            ['02 · POLICY', 'Fine-Grained RBAC', 'Sub-45ms policy engine evaluating org, workspace, and resource-level permissions.'],
+            ['03 · DATA', 'PostgreSQL RLS', 'Database-enforced Row-Level Security guaranteeing cryptographic tenant isolation on every query.'],
+            ['04 · DEVELOPER', 'Versioned API Gateway', 'OpenAPI 3.1 contracts, scoped bearer tokens, rate limiting, and signed webhook delivery.']
+          ],
+          ux: 'Designed a clean Enterprise Admin Console with self-serve SAML metadata upload, live SCIM sync logs, and an interactive API key & webhook testing playground.',
+          security: 'Implemented PostgreSQL RLS, short-lived JWTs with rotating refresh tokens, automated OWASP ZAP & Snyk gates in CI/CD, and SOC 2 evidence collection.',
+          modules: [
+            ['PostgreSQL Row-Level Security', 'Enforces tenant_id isolation at the storage engine layer regardless of ORM query path.'],
+            ['SCIM 2.0 Provisioning Engine', 'Syncs user lifecycle events and department role changes from Okta/Entra in seconds.'],
+            ['Scoped Developer API', 'Date-versioned REST endpoints with idempotency keys, OpenAPI docs, and per-tenant rate quotas.'],
+            ['SOC 2 Automated Evidence', 'CI/CD pipeline continuously exports PR approvals, vulnerability scans, and access logs.']
+          ],
+          stack: ['TypeScript', 'React', 'PostgreSQL RLS', 'Zero Trust', 'CI/CD'],
+          benchmarks: [
+            ['Security Review Cycle', '11 weeks average', '3 weeks (3.4x faster)'],
+            ['AuthZ Evaluation', '190ms', '< 45ms'],
+            ['Enterprise Win Rate', 'Baseline', '+42% enterprise close rate']
+          ]
+        }
+      };
+
+      function renderStudy(key) {
+        var s = studies[key] || studies.fintech;
+        document.getElementById('cs-badge').textContent = s.badge;
+        document.getElementById('cs-meta').textContent = s.meta;
+        document.getElementById('cs-title').textContent = s.title;
+        document.getElementById('cs-overview').textContent = s.overview;
+        document.getElementById('cs-ux').textContent = s.ux;
+        document.getElementById('cs-security').textContent = s.security;
+
+        document.getElementById('cs-services').innerHTML = s.services.map(function (srv) {
+          return '<span class="px-2.5 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">' + srv + '</span>';
+        }).join('');
+
+        document.getElementById('cs-objectives').innerHTML = s.objectives.map(function (obj) {
+          return '<li class="flex items-start gap-2 font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm"><span class="material-symbols-outlined text-primary text-[16px] mt-0.5" aria-hidden="true">check_circle</span><span>' + obj + '</span></li>';
+        }).join('');
+
+        document.getElementById('cs-kpis').innerHTML = s.kpis.map(function (k) {
+          return '<div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">' + k[0] + '</span><span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">' + k[1] + '</span></div>';
+        }).join('');
+
+        document.getElementById('cs-problems').innerHTML = s.problems.map(function (p, i) {
+          return '<article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2.5"><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">BOTTLENECK 0' + (i + 1) + '</span><h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + p[0] + '</h3><p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">' + p[1] + '</p></article>';
+        }).join('');
+
+        document.getElementById('cs-arch').innerHTML = s.arch.map(function (a) {
+          return '<div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2"><span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">' + a[0] + '</span><h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + a[1] + '</h3><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + a[2] + '</p></div>';
+        }).join('');
+
+        document.getElementById('cs-modules').innerHTML = s.modules.map(function (m) {
+          return '<article class="p-6 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2"><h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + m[0] + '</h3><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + m[1] + '</p></article>';
+        }).join('');
+
+        document.getElementById('cs-stack').innerHTML = s.stack.map(function (st) {
+          return '<span class="px-3 py-1 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">' + st + '</span>';
+        }).join('');
+
+        document.getElementById('cs-benchmarks').innerHTML = s.benchmarks.map(function (b) {
+          return '<tr><td class="px-5 py-3.5 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">' + b[0] + '</td><td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + b[1] + '</td><td class="px-5 py-3.5 font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">' + b[2] + '</td></tr>';
+        }).join('');
+
+        document.querySelectorAll('.cs-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-study') === key;
+          btn.className = active
+            ? 'cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-primary bg-primary text-on-primary transition-colors duration-state-change'
+            : 'cs-tab px-4 py-2 rounded font-mono text-mono-sm border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary transition-colors duration-state-change';
+        });
+
+        window.location.hash = key;
+      }
+
+      function currentKey() {
+        var h = (window.location.hash || '').replace('#', '').toLowerCase();
+        return studies[h] ? h : 'fintech';
+      }
+
+      document.querySelectorAll('.cs-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderStudy(btn.getAttribute('data-study'));
+        });
+      });
+
+      document.getElementById('cs-prev').addEventListener('click', function () {
+        var idx = order.indexOf(currentKey());
+        renderStudy(order[(idx - 1 + order.length) % order.length]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('cs-next').addEventListener('click', function () {
+        var idx = order.indexOf(currentKey());
+        renderStudy(order[(idx + 1) % order.length]);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderStudy(currentKey());
+    })();
+  </script>
+
+
+</body></html>

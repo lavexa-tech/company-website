@@ -24,6 +24,7 @@ export const footerCompany = [
   { label: 'Vision & Mission', to: '/vision-mission' },
   { label: 'Services', to: '/services' },
   { label: 'Industries', to: '/industries' },
+  { label: 'Case Studies', to: '/case-studies' },
   { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/start-a-project' },
 ]
@@ -50,6 +51,11 @@ export const pageMeta = {
     title: 'Industries — LAVEXA',
     description:
       'Product engineering for FinTech, Healthcare, Logistics, Retail, PropTech, and B2B SaaS.',
+  },
+  caseStudies: {
+    title: 'Case Studies — LAVEXA',
+    description:
+      'Six original engineering engagements across FinTech, Healthcare, Logistics, Retail, PropTech, and B2B SaaS — each with a full 5-page architecture and outcomes dossier.',
   },
   about: {
     title: 'About — LAVEXA',

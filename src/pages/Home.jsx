@@ -1,5 +1,6 @@
 import { pageMeta } from '../content/site'
 import { CapabilitiesPreview } from '../components/sections/CapabilitiesPreview'
+import { CaseStudiesPreview } from '../components/sections/CaseStudiesPreview'
 import { ClientsMarquee } from '../components/sections/ClientsMarquee'
 import { DomainsGrid } from '../components/sections/DomainsGrid'
 import { EngineeringPillars } from '../components/sections/EngineeringPillars'
@@ -20,6 +21,7 @@ export function Home() {
       <EngineeringPillars />
       <ProcessPhases />
       <CapabilitiesPreview />
+      <CaseStudiesPreview />
       <ProjectCta />
     </>
   )
