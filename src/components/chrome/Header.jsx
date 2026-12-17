@@ -34,8 +34,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-outline-variant bg-surface">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-gutter-md px-page-margin-mobile py-3 md:min-h-20 md:px-page-margin-desktop">
-        <Logo size="sm" className="md:hidden" />
-        <Logo className="hidden md:inline-flex" />
+        <div className="md:hidden">
+          <Logo size="sm" />
+        </div>
+        <div className="hidden md:block">
+          <Logo />
+        </div>
 
         <DesktopNav />
 
