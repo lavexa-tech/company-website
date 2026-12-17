@@ -9,7 +9,7 @@ Static marketing site for LAVEXA, a high-integrity product engineering agency. A
 
 No auth, CMS, or app backend in v1. Contact is a client-side intake form that posts to an email/API provider.
 
-## 2. Stack
+## 2. Stack...
 
 | Layer | Choice |
 |-------|--------|
