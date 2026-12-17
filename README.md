@@ -26,11 +26,17 @@ npm run dev
 | `/services` | Services |
 | `/industries` | Industries |
 | `/about` | About |
+| `/vision-mission` | Vision & Mission |
+| `/careers` | Careers |
 | `/start-a-project` | Start a Project |
 
-## Contact form
+## Contact forms
 
-Set `VITE_FORMSPREE_ENDPOINT` (see `.env.example`) for live submissions. Without it, the form runs in demo mode and logs to the console.
+Set `VITE_FORMSPREE_ENDPOINT` (see `.env.example`) for live submissions. Without it, forms run in demo mode and log to the console. Project intake and careers internship applications share the same endpoint and are distinguished by a `formType` field.
+
+## Motion
+
+Home includes constellation canvas, typewriter headline, stat counters, and a Trusted-By client marquee. Entrance/scroll reveals also apply lightly on inner pages. All of these disable under `prefers-reduced-motion: reduce`.
 
 ## Design sources
 

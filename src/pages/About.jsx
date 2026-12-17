@@ -1,5 +1,6 @@
 import { SpecPanel } from '../components/about/SpecPanel'
 import { WhyGrid } from '../components/about/WhyGrid'
+import { ScrollReveal } from '../components/motion/ScrollReveal'
 import { Container } from '../components/ui/Container'
 import { PageMeta } from '../components/ui/PageMeta'
 import { SectionMarker } from '../components/ui/SectionMarker'
@@ -14,19 +15,19 @@ export function About() {
       <section className="border-b border-outline-variant bg-surface">
         <Container className="grid grid-cols-1 items-center gap-gutter-xl py-section-sm md:grid-cols-12 md:py-section-lg">
           <div className="flex flex-col gap-gutter-md md:col-span-6">
-            <SectionMarker>{about.marker}</SectionMarker>
-            <h1 className="text-balance font-display text-display-md-mobile text-on-surface md:text-display-md">
+            <SectionMarker className="lavexa-reveal">{about.marker}</SectionMarker>
+            <h1 className="lavexa-reveal lavexa-delay-1 text-balance font-display text-display-md-mobile text-on-surface md:text-display-md">
               {about.title}
             </h1>
-            <p className="text-pretty font-body text-body-lg text-on-surface-variant">
+            <p className="lavexa-reveal lavexa-delay-2 text-pretty font-body text-body-lg text-on-surface-variant">
               {about.body}
             </p>
           </div>
-          <div className="rounded border border-outline-variant bg-surface-container-lowest p-3 md:col-span-6">
+          <div className="lavexa-reveal lavexa-delay-3 group overflow-hidden rounded border border-outline-variant bg-surface-container-lowest p-3 transition-colors duration-surface-enter hover:border-primary md:col-span-6">
             <img
               src={about.image}
               alt={about.imageAlt}
-              className="h-48 w-full rounded-sm object-cover md:h-80"
+              className="h-48 w-full rounded-sm object-cover transition-transform duration-surface-enter group-hover:scale-[1.02] md:h-80"
               width={640}
               height={320}
             />
@@ -34,7 +35,10 @@ export function About() {
         </Container>
       </section>
 
-      <section className="border-b border-outline-variant bg-surface-container-low">
+      <ScrollReveal
+        as="section"
+        className="border-b border-outline-variant bg-surface-container-low"
+      >
         <Container className="grid grid-cols-1 items-start gap-gutter-xl py-section-sm md:grid-cols-12 md:py-section-lg">
           <div className="flex flex-col gap-gutter-sm md:col-span-5">
             <SectionMarker>{about.specMarker}</SectionMarker>
@@ -49,9 +53,9 @@ export function About() {
             <SpecPanel fileName={about.specFile} rows={about.specRows} />
           </div>
         </Container>
-      </section>
+      </ScrollReveal>
 
-      <section className="bg-surface">
+      <ScrollReveal as="section" className="bg-surface">
         <Container className="flex flex-col gap-gutter-xl py-section-sm md:py-section-lg">
           <div className="flex flex-col gap-gutter-sm">
             <SectionMarker>{about.whyMarker}</SectionMarker>
@@ -61,7 +65,7 @@ export function About() {
           </div>
           <WhyGrid cards={about.whyCards} />
         </Container>
-      </section>
+      </ScrollReveal>
     </>
   )
 }

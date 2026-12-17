@@ -1,5 +1,6 @@
 import { pageMeta } from '../content/site'
 import { CapabilitiesPreview } from '../components/sections/CapabilitiesPreview'
+import { ClientsMarquee } from '../components/sections/ClientsMarquee'
 import { DomainsGrid } from '../components/sections/DomainsGrid'
 import { EngineeringPillars } from '../components/sections/EngineeringPillars'
 import { Hero } from '../components/sections/Hero'
@@ -14,6 +15,7 @@ export function Home() {
       <PageMeta title={pageMeta.home.title} description={pageMeta.home.description} />
       <Hero />
       <StatsBar />
+      <ClientsMarquee />
       <DomainsGrid />
       <EngineeringPillars />
       <ProcessPhases />

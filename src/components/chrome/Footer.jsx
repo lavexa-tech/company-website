@@ -46,6 +46,7 @@ export function Footer() {
         <div className="flex flex-col gap-2 md:col-span-3">
           <span className="font-label text-label-md uppercase text-on-surface">Contact</span>
           <span className="font-mono text-mono-sm text-on-surface-variant">{site.email}</span>
+          <span className="font-mono text-mono-sm text-on-surface-variant">{site.careersEmail}</span>
           <span className="font-mono text-mono-sm text-on-surface-variant">{site.domain}</span>
           <span className="font-body text-body-sm text-on-surface-variant">{site.podsLabel}</span>
         </div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { home } from '../../content/about'
 import { services } from '../../content/services'
+import { ScrollReveal } from '../motion/ScrollReveal'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { Icon } from '../ui/Icon'
@@ -9,7 +10,7 @@ import { Tag } from '../ui/Tag'
 
 export function CapabilitiesPreview() {
   return (
-    <section className="border-b border-outline-variant bg-surface-container-low">
+    <ScrollReveal as="section" className="border-b border-outline-variant bg-surface-container-low">
       <Container className="flex flex-col gap-gutter-xl py-section-sm md:py-section-lg">
         <div className="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between">
           <div className="flex max-w-2xl flex-col gap-gutter-sm">
@@ -51,6 +52,6 @@ export function CapabilitiesPreview() {
           ))}
         </div>
       </Container>
-    </section>
+    </ScrollReveal>
   )
 }

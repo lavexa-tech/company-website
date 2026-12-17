@@ -1,3 +1,4 @@
+import { ScrollReveal } from '../components/motion/ScrollReveal'
 import { ServicePillar } from '../components/services/ServicePillar'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
@@ -13,26 +14,26 @@ export function Services() {
 
       <section className="border-b border-outline-variant bg-surface">
         <Container className="flex flex-col gap-gutter-md py-section-sm md:py-section-lg">
-          <SectionMarker>// Capabilities Matrix</SectionMarker>
-          <h1 className="max-w-3xl text-balance font-display text-display-md-mobile text-on-surface md:text-display-md">
+          <SectionMarker className="lavexa-reveal">// Capabilities Matrix</SectionMarker>
+          <h1 className="lavexa-reveal lavexa-delay-1 max-w-3xl text-balance font-display text-display-md-mobile text-on-surface md:text-display-md">
             Comprehensive Product Engineering
           </h1>
-          <p className="max-w-prose text-pretty font-body text-body-lg text-on-surface-variant">
+          <p className="lavexa-reveal lavexa-delay-2 max-w-prose text-pretty font-body text-body-lg text-on-surface-variant">
             We deploy cross-functional senior squads to engineer reliable software systems,
             intelligent automation pipelines, and audited cloud infrastructure.
           </p>
         </Container>
       </section>
 
-      <section className="border-b border-outline-variant bg-surface-container-low">
+      <ScrollReveal as="section" className="border-b border-outline-variant bg-surface-container-low">
         <Container className="flex flex-col gap-gutter-xl py-section-sm md:py-section-lg">
           {services.map((service) => (
             <ServicePillar key={service.id} service={service} />
           ))}
         </Container>
-      </section>
+      </ScrollReveal>
 
-      <section className="bg-surface">
+      <ScrollReveal as="section" className="bg-surface">
         <Container className="flex flex-col items-start justify-between gap-gutter-xl py-section-sm md:flex-row md:items-center md:py-section-lg">
           <div className="flex max-w-2xl flex-col gap-2">
             <h2 className="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
@@ -45,7 +46,7 @@ export function Services() {
           </div>
           <Button to="/start-a-project">Start a Project</Button>
         </Container>
-      </section>
+      </ScrollReveal>
     </>
   )
 }

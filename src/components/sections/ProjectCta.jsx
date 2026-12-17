@@ -1,5 +1,6 @@
 import { homeCtaHighlights, home } from '../../content/about'
 import { site } from '../../content/site'
+import { ScrollReveal } from '../motion/ScrollReveal'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 import { Icon } from '../ui/Icon'
@@ -7,7 +8,7 @@ import { SectionMarker } from '../ui/SectionMarker'
 
 export function ProjectCta() {
   return (
-    <section className="bg-surface">
+    <ScrollReveal as="section" className="bg-surface">
       <Container className="grid grid-cols-1 items-center gap-gutter-xl py-section-sm md:grid-cols-12 md:py-section-lg">
         <div className="flex flex-col gap-gutter-md md:col-span-7">
           <SectionMarker>{home.ctaMarker}</SectionMarker>
@@ -40,6 +41,6 @@ export function ProjectCta() {
           </ul>
         </div>
       </Container>
-    </section>
+    </ScrollReveal>
   )
 }

@@ -10,7 +10,7 @@ const variants = {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60'
+  'inline-flex items-center justify-center gap-2 rounded font-label text-label-lg transition-[transform,colors,background-color,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 disabled:hover:translate-y-0'
 
 export function Button({
   as,

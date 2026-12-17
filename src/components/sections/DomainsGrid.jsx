@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { home } from '../../content/about'
 import { industries } from '../../content/industries'
+import { ScrollReveal } from '../motion/ScrollReveal'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { Icon } from '../ui/Icon'
@@ -8,7 +9,7 @@ import { SectionMarker } from '../ui/SectionMarker'
 
 export function DomainsGrid() {
   return (
-    <section className="border-b border-outline-variant bg-surface">
+    <ScrollReveal as="section" className="border-b border-outline-variant bg-surface">
       <Container className="flex flex-col gap-gutter-md py-section-sm md:gap-gutter-xl md:py-section-lg">
         <div className="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between">
           <div className="flex max-w-2xl flex-col gap-gutter-sm">
@@ -68,6 +69,6 @@ export function DomainsGrid() {
           </Link>
         </div>
       </Container>
-    </section>
+    </ScrollReveal>
   )
 }

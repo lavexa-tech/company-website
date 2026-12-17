@@ -1,0 +1,135 @@
+@keyframes lavexa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lavexa-scroll-in {
+  from {
+    opacity: 0.72;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lavexa-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes lavexa-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lavexa-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.lavexa-reveal {
+  animation: lavexa-rise 420ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.lavexa-scroll {
+  opacity: 0.72;
+  transform: translateY(12px);
+}
+
+.lavexa-scroll.lavexa-in {
+  animation: lavexa-scroll-in 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.lavexa-delay-1 {
+  animation-delay: 80ms;
+}
+
+.lavexa-delay-2 {
+  animation-delay: 160ms;
+}
+
+.lavexa-delay-3 {
+  animation-delay: 240ms;
+}
+
+.lavexa-delay-4 {
+  animation-delay: 300ms;
+}
+
+.lavexa-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.88em;
+  margin-left: 3px;
+  vertical-align: -0.06em;
+  background-color: currentColor;
+  animation: lavexa-caret 950ms steps(1) infinite;
+}
+
+.lavexa-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.lavexa-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: lavexa-marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.lavexa-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: lavexa-marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.lavexa-marquee-row:hover .lavexa-marquee-track-left,
+.lavexa-marquee-row:hover .lavexa-marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lavexa-reveal,
+  .lavexa-scroll,
+  .lavexa-scroll.lavexa-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .lavexa-marquee-track-left,
+  .lavexa-marquee-track-right {
+    animation: none;
+  }
+
+  .lavexa-caret {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

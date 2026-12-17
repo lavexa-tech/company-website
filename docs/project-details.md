@@ -10,6 +10,7 @@
 | Aesthetic | Swiss Editorial & Forest Emerald (light mode, paper surface, 1px structural borders) |
 | Domain | lavexa.dev |
 | Email | hello@lavexa.dev |
+| Careers email | careers@lavexa.dev |
 | Response SLA | Clear technical assessment within 1 business day |
 | Copyright | © 2026 LAVEXA Technologies |
 
@@ -22,6 +23,8 @@ docs/stitch_lavexa_software_agency_website/
   lavexa_services_{desktop,mobile}/code.html
   lavexa_industries_{desktop,mobile}/code.html
   lavexa_about_{desktop,mobile}/code.html
+  lavexa_vision_mission_{desktop,mobile}/code.html
+  lavexa_careers_{desktop,mobile}/code.html
   lavexa_start_a_project_{desktop,mobile}/code.html
 ```
 
@@ -45,14 +48,17 @@ Voice: direct, senior, accountable. Avoid buzzwords. Prefer concrete engineering
 
 ### Home (`/`)
 
-- Badge: HIGH-INTEGRITY SYSTEMS
+- Badge: HIGH-INTEGRITY SYSTEMS (ping pulse)
+- Hero: constellation canvas + typewriter phrases (`the real world.` / `production load.` / `global scale.` / `zero-downtime SLAs.`)
 - CTAs: Start a Project, Explore Services
-- Stats: 12+ Years · 85+ Products · 40+ Senior Engineers · 14 Countries
+- Stats: 12+ Years · 85+ Products · 40+ Senior Engineers · 14 Countries (animated counters)
+- Trusted By: client marquee (85+ businesses, 96% retention)
 - Domains: FinTech, Healthcare, Logistics, Retail, PropTech, B2B SaaS
 - Pillars: Full-Stack Integrity, Secure AI Pipelines, Low-Latency Systems
 - Process: Discover & Architect → Design & Prototype → Build & Integrate → Launch & Scale
 - Capabilities preview (4 services)
 - Closing CTA + hello@lavexa.dev
+- Motion respects `prefers-reduced-motion`
 
 ### Services (`/services`)
 
@@ -71,6 +77,15 @@ Same six domains with compliance tags (PCI-DSS, HIPAA, MQTT/Kafka, Headless/CDN,
 - Spec: senior-only pods, weekly releases, zero-trust, 100% client IP
 - Why: Senior-Only Pods, Security From Day Zero, Transparent Delivery, Built to Last
 
+### Vision & Mission (`/vision-mission`)
+
+- Badge: VISION & MISSION
+- North star card: Calm, Observable, Resilient
+- Vision + Mission cards with decade-scale / senior-pods footers
+- Principles: Deterministic Systems, Built-In Trust, Shared Accountability, Compounding Craft
+- CTA: Start a Project · About LAVEXA
+- Linked from footer Company (not primary nav)
+
 ### Start a Project (`/start-a-project`)
 
 Form fields:
@@ -80,6 +95,18 @@ Form fields:
 - Primary Engineering Track (multi-select checkboxes for the four services)
 - Project Scope & Engineering Requirements
 - Submit: Submit Project Specifications
+
+### Careers (`/careers`)
+
+- Badge: 2 INTERNSHIP OPENINGS
+- Program: 3–6 Month Paid Cohort (remote/hybrid, senior mentorship, full-time path)
+- Openings:
+  1. Web Development Intern (React, TypeScript, Node.js, PostgreSQL)
+  2. DevOps & Cloud Intern (AWS, Terraform, Docker, CI/CD)
+- Mentorship: Direct Code Reviews, Production Exposure, Path to Full-Time
+- Application form: Full Name, Email, Internship Track, GitHub/Portfolio URL, Notable Project note
+- Recruiting contact: careers@lavexa.dev
+- Submit: Submit Application
 
 ## Metrics (canonical)
 
@@ -93,4 +120,4 @@ Form fields:
 
 ## Repo status
 
-Current app is the default Vite + React template. Implementation replaces it with the architecture in `architecture.md` per `implementation-plan.md`.
+Marketing site implemented per `architecture.md` and `implementation-plan.md` (Home, Services, Industries, About, Vision & Mission, Careers, Start a Project).

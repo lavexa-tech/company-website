@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVEXA — Vision &amp; Mission (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes lavexa-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-scroll-in { from { opacity: 0.72; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .lavexa-reveal { animation: lavexa-rise 380ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-scroll.lavexa-in { animation: lavexa-scroll-in 440ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-delay-1 { animation-delay: 70ms; }
+    .lavexa-delay-2 { animation-delay: 140ms; }
+    @media (prefers-reduced-motion: reduce) { .lavexa-reveal, .lavexa-scroll.lavexa-in { animation: none; opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Mobile Header Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+      <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-2.5 text-on-surface">
+        <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="../start-project-mobile/StartProjectMobile.html" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Start Project</a>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-3 flex flex-col gap-2">
+      <a href="../home-mobile/HomeMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Home</a>
+      <a href="../services-mobile/ServicesMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Services</a>
+      <a href="../industries-mobile/IndustriesMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Industries</a>
+      <a href="../about-mobile/AboutMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">About</a>
+      <a href="../careers-mobile/CareersMobile.html" class="font-label text-label-lg text-on-surface-variant py-1" data-design-text-token="label-lg">Careers</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-3">
+      <div class="lavexa-reveal">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-variant text-primary border border-primary font-mono text-mono-sm">
+          <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
+          </span>
+          <span data-design-text-token="mono-sm">VISION &amp; MISSION</span>
+        </span>
+      </div>
+      <h1 class="font-display text-display-md-mobile text-on-surface text-balance lavexa-reveal lavexa-delay-1" data-design-text-token="display-md-mobile">
+        Building software that earns trust over decades, not just release cycles.
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty lavexa-reveal lavexa-delay-2" data-design-text-token="body-md">
+        How we architect deterministic systems, partner with founders, and stay accountable after launch.
+      </p>
+    </section>
+
+    <!-- Vision & Mission Unified Stack -->
+    <section class="border-b border-outline-variant bg-surface-container-low px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <!-- Vision -->
+      <article class="lavexa-scroll p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">01 // OUR VISION</span>
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">visibility</span>
+        </div>
+        <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+          A world where critical software is calm, observable, and resilient by default.
+        </h2>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Teams should never trade long-term reliability for speed. Every digital platform—from financial ledgers to clinical workflows—should operate with deterministic clarity and built-in security.
+        </p>
+        <span class="font-mono text-mono-sm text-primary pt-1" data-design-text-token="mono-sm">DECADE-SCALE ARCHITECTURE · ZERO-DOWNTIME</span>
+      </article>
+
+      <!-- Mission -->
+      <article class="lavexa-scroll p-5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">02 // OUR MISSION</span>
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">flag</span>
+        </div>
+        <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">
+          Partner with ambitious teams to engineer software that survives the real world.
+        </h2>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          We embed senior-only pods directly alongside founders and product leaders—delivering full-stack apps, grounded AI automation, and cloud infrastructure with full IP ownership.
+        </p>
+        <span class="font-mono text-mono-sm text-primary pt-1" data-design-text-token="mono-sm">100% SENIOR PODS · FULL IP OWNERSHIP</span>
+      </article>
+    </section>
+
+    <!-- Principles in Practice -->
+    <section class="border-b border-outline-variant bg-surface px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Principles in Practice</span>
+      <h2 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+        How we operate every sprint.
+      </h2>
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="lavexa-scroll p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">01 // CLARITY</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Deterministic Systems</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Clear boundaries, versioned APIs, and observable state over fragile abstractions.</p>
+        </article>
+        <article class="lavexa-scroll p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">02 // SECURITY</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Built-In Trust</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Threat modeling and least-privilege access embedded before sprint one.</p>
+        </article>
+        <article class="lavexa-scroll p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">03 // OWNERSHIP</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Shared Accountability</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Weekly demos, shared backlogs, and senior engineers who stay through launch.</p>
+        </article>
+        <article class="lavexa-scroll p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">04 // VELOCITY</span>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Compounding Craft</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Automated CI/CD, reproducible IaC, and zero vendor lock-in.</p>
+        </article>
+      </div>
+      <a href="../start-project-mobile/StartProjectMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg mt-2">
+        <span data-design-text-token="label-lg">Start a Project</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Shared Mobile Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-8 flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <div class="inline-flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-label-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">High-integrity product engineering for mission-critical digital systems.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 border-t border-outline-variant pt-4">
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Navigation</span>
+        <a href="../home-mobile/HomeMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Home</a>
+        <a href="../services-mobile/ServicesMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Services</a>
+        <a href="../about-mobile/AboutMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">About</a>
+        <a href="../vision-mission-mobile/VisionMissionMobile.html" class="font-body text-body-sm text-primary" data-design-text-token="body-sm">Vision &amp; Mission</a>
+        <a href="../careers-mobile/CareersMobile.html" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Careers</a>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Contact</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">lavexa.dev</span>
+        <a href="../start-project-mobile/StartProjectMobile.html" class="font-label text-label-md text-primary pt-1" data-design-text-token="label-md">Start a Project →</a>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant pt-4 flex flex-col gap-1">
+      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies.</span>
+      <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.lavexa-scroll');
+      if (els.length && 'IntersectionObserver' in window && !reducedMotion) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lavexa-in'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { obs.observe(el); });
+      }
+    })();
+  </script>
+
+
+</body></html>

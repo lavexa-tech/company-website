@@ -2,6 +2,7 @@ export const site = {
   name: 'LAVEXA',
   tagline: 'High-integrity product engineering for founders and teams building mission-critical digital systems.',
   email: 'hello@lavexa.dev',
+  careersEmail: 'careers@lavexa.dev',
   domain: 'lavexa.dev',
   responseSla: 'Clear technical assessment within 1 business day.',
   copyright: '© 2026 LAVEXA Technologies. All rights reserved.',
@@ -14,13 +15,16 @@ export const navLinks = [
   { label: 'Services', to: '/services' },
   { label: 'Industries', to: '/industries' },
   { label: 'About', to: '/about' },
+  { label: 'Careers', to: '/careers' },
 ]
 
 export const footerCompany = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
+  { label: 'Vision & Mission', to: '/vision-mission' },
   { label: 'Services', to: '/services' },
   { label: 'Industries', to: '/industries' },
+  { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/start-a-project' },
 ]
 
@@ -56,5 +60,15 @@ export const pageMeta = {
     title: 'Start a Project — LAVEXA',
     description:
       'Submit project specifications and get a clear technical assessment within one business day.',
+  },
+  careers: {
+    title: 'Careers — LAVEXA',
+    description:
+      'Paid internships in web development and DevOps. Build production systems with senior engineering pods.',
+  },
+  visionMission: {
+    title: 'Vision & Mission — LAVEXA',
+    description:
+      'How LAVEXA architects deterministic systems, partners with product leaders, and stays accountable long after launch.',
   },
 }

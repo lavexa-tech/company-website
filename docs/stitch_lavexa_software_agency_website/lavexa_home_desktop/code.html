@@ -111,7 +111,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes lavexa-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-scroll-in { from { opacity: 0.72; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-marquee-left { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+    @keyframes lavexa-marquee-right { 0% { transform: translate3d(-50%, 0, 0); } 100% { transform: translate3d(0, 0, 0); } }
+    @keyframes lavexa-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .lavexa-reveal { animation: lavexa-rise 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-scroll.lavexa-in { animation: lavexa-scroll-in 480ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-delay-1 { animation-delay: 80ms; }
+    .lavexa-delay-2 { animation-delay: 160ms; }
+    .lavexa-delay-3 { animation-delay: 240ms; }
+    .lavexa-delay-4 { animation-delay: 300ms; }
+    .lavexa-marquee-mask { mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+    .lavexa-marquee-track-left { display: flex; width: max-content; animation: lavexa-marquee-left 34s linear infinite; will-change: transform; }
+    .lavexa-marquee-track-right { display: flex; width: max-content; animation: lavexa-marquee-right 38s linear infinite; will-change: transform; }
+    .lavexa-marquee-row:hover .lavexa-marquee-track-left,
+    .lavexa-marquee-row:hover .lavexa-marquee-track-right { animation-play-state: paused; }
+    .lavexa-caret { display: inline-block; width: 2px; height: 0.88em; background-color: currentColor; vertical-align: -0.06em; margin-left: 3px; animation: lavexa-caret 950ms steps(1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .lavexa-reveal, .lavexa-scroll.lavexa-in { animation: none; opacity: 1; transform: none; }
+      .lavexa-marquee-track-left, .lavexa-marquee-track-right { animation: none; }
+      .lavexa-caret { animation: none; }
+    }
+  </style>
 </head>
 <body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -128,6 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../services-desktop/ServicesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Services</a>
         <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Industries</a>
         <a href="../about-desktop/AboutDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        <a href="../careers-desktop/CareersDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Careers</a>
       </nav>
 
       <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
@@ -138,40 +164,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <main class="flex-1">
     <!-- Hero Section -->
-    <section class="border-b border-outline-variant bg-surface">
-      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-center">
+    <section class="relative overflow-hidden border-b border-outline-variant bg-surface">
+      <canvas id="hero-constellation" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-center">
         <div class="col-span-7 flex flex-col gap-gutter-lg">
-          <div class="inline-flex items-center gap-2">
+          <div class="inline-flex items-center gap-2 lavexa-reveal">
             <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-variant text-primary border border-primary font-mono text-mono-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
+              </span>
               <span data-design-text-token="mono-sm">HIGH-INTEGRITY SYSTEMS</span>
             </span>
           </div>
 
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
-            We engineer software that survives contact with the real world.
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance lavexa-reveal lavexa-delay-1">
+            We engineer software that survives contact with <span class="text-primary"><span id="lavexa-typewriter">the real world.</span><span class="lavexa-caret" aria-hidden="true"></span></span>
           </h1>
 
-          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty lavexa-reveal lavexa-delay-2">
             Secure architecture, AI-driven features, and cloud infrastructure — designed, built, and operated by senior engineers who stay accountable after launch. Tell us what you&#39;re building and get a clear technical assessment within one business day.
           </p>
 
-          <div class="flex flex-wrap items-center gap-gutter-md pt-2">
-            <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+          <div class="flex flex-wrap items-center gap-gutter-md pt-2 lavexa-reveal lavexa-delay-3">
+            <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:-translate-y-0.5 transition-[transform,background-color] duration-state-change ease-state-change">
               <span data-design-text-token="label-lg">Start a Project</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform duration-state-change ease-state-change" aria-hidden="true">arrow_forward</span>
             </a>
-            <a href="../services-desktop/ServicesDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change">
+            <a href="../services-desktop/ServicesDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low hover:border-primary hover:-translate-y-0.5 transition-[transform,background-color,border-color] duration-state-change ease-state-change">
               <span data-design-text-token="label-lg">Explore Services</span>
             </a>
           </div>
         </div>
 
-        <div class="col-span-5 flex flex-col gap-gutter-md">
-          <div class="rounded border border-outline-variant bg-surface-container-lowest p-3">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlK-hj_54mOQEHVx3lTgnslQSIIr_nDryG3WQSwS_brkLk9qvyXsNxTtf937TL_pozDgElSRHwgW03iKeoD6LkqUEPme3StKy5IzfgtpYuJKLMJKbEzo-CwSZ0juJq3tdvpDqQjYON0NMJK3l82qqEr-T720OVsMzEZK_OgYSCWy_Za5-cfM5nw62vHfbl_5SEWPQZw6gPIxJiF_BdyqU2ByW8LJZgAtCyvW4ipx6J6mcI3BXYs3hl52DpE5ej8994" alt="LAVEXA deterministic systems and cloud architecture blueprint" class="w-full h-72 object-cover rounded-sm">
+        <div class="col-span-5 flex flex-col gap-gutter-md lavexa-reveal lavexa-delay-4">
+          <div class="group rounded border border-outline-variant hover:border-primary bg-surface-container-lowest p-3 overflow-hidden transition-colors duration-surface-enter ease-surface-enter">
+            <img src="images/image_1.png" alt="LAVEXA deterministic systems and cloud architecture blueprint" class="w-full h-72 object-cover rounded-sm group-hover:scale-[1.02] transition-transform duration-surface-enter ease-surface-enter">
           </div>
-          <div class="flex items-center justify-between px-3 py-2 rounded bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center justify-between px-3 py-2 rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">system_diagnostics.sh</span>
             <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">99.98% UPTIME SLA</span>
           </div>
@@ -179,25 +209,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Track Record Stats Bar -->
-      <div class="border-t border-outline-variant bg-surface-container-low">
+      <div class="relative z-10 border-t border-outline-variant bg-surface-container-low">
         <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-xl grid grid-cols-4 gap-gutter-lg">
           <div class="flex flex-col gap-1 border-r border-outline-variant pr-6">
-            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md">12+</span>
+            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md" data-count-to="12" data-count-suffix="+">12+</span>
             <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Years Engineering</span>
             <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Combined track record of founding leads</span>
           </div>
           <div class="flex flex-col gap-1 border-r border-outline-variant pr-6">
-            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md">85+</span>
+            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md" data-count-to="85" data-count-suffix="+">85+</span>
             <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Products Shipped</span>
             <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mission-critical SaaS &amp; enterprise apps</span>
           </div>
           <div class="flex flex-col gap-1 border-r border-outline-variant pr-6">
-            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md">40+</span>
+            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md" data-count-to="40" data-count-suffix="+">40+</span>
             <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Senior Engineers</span>
             <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dedicated cross-functional squads</span>
           </div>
           <div class="flex flex-col gap-1">
-            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md">14</span>
+            <span class="font-display text-display-md text-primary tabular-nums" data-design-text-token="display-md" data-count-to="14" data-count-suffix>14</span>
             <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Countries Served</span>
             <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">North America, Europe &amp; APAC</span>
           </div>
@@ -205,8 +235,224 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
+    <!-- Clients Marquee Section -->
+    <section class="border-b border-outline-variant bg-surface-container-low lavexa-scroll">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop pt-section-md pb-gutter-lg flex items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Trusted By Leading Teams</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Trusted by 85+ Businesses Around the Globe
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            From high-growth FinTechs to regulated healthcare networks and global logistics operators.
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">96% CLIENT RETENTION</span>
+      </div>
+
+      <div class="pb-section-md flex flex-col gap-gutter-md">
+        <!-- Row 1: Left -->
+        <div class="lavexa-marquee-row overflow-hidden lavexa-marquee-mask">
+          <div class="lavexa-marquee-track-right gap-gutter-md">
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">MP</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Meridian Pay</span><span class="font-mono text-mono-sm text-on-surface-variant">FINTECH</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">VL</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Veloce Logistics</span><span class="font-mono text-mono-sm text-on-surface-variant">SUPPLY CHAIN</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">KH</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Kinetix Health</span><span class="font-mono text-mono-sm text-on-surface-variant">HEALTHCARE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">AR</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Apex Retail</span><span class="font-mono text-mono-sm text-on-surface-variant">COMMERCE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">SP</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Strata PropTech</span><span class="font-mono text-mono-sm text-on-surface-variant">REAL ESTATE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">NC</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Northstar Cloud</span><span class="font-mono text-mono-sm text-on-surface-variant">INFRASTRUCTURE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">HF</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Helios FinTech</span><span class="font-mono text-mono-sm text-on-surface-variant">PAYMENTS</span></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0" aria-hidden="true">
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">MP</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Meridian Pay</span><span class="font-mono text-mono-sm text-on-surface-variant">FINTECH</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">VL</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Veloce Logistics</span><span class="font-mono text-mono-sm text-on-surface-variant">SUPPLY CHAIN</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">KH</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Kinetix Health</span><span class="font-mono text-mono-sm text-on-surface-variant">HEALTHCARE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">AR</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Apex Retail</span><span class="font-mono text-mono-sm text-on-surface-variant">COMMERCE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">SP</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Strata PropTech</span><span class="font-mono text-mono-sm text-on-surface-variant">REAL ESTATE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">NC</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Northstar Cloud</span><span class="font-mono text-mono-sm text-on-surface-variant">INFRASTRUCTURE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">HF</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Helios FinTech</span><span class="font-mono text-mono-sm text-on-surface-variant">PAYMENTS</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Right -->
+        <div class="lavexa-marquee-row overflow-hidden lavexa-marquee-mask">
+          <div class="lavexa-marquee-track-right gap-gutter-md">
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">VB</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Veridian Bio</span><span class="font-mono text-mono-sm text-on-surface-variant">LIFE SCIENCES</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">AF</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Atlas Freight</span><span class="font-mono text-mono-sm text-on-surface-variant">TELEMETRY</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">CA</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Cortex AI</span><span class="font-mono text-mono-sm text-on-surface-variant">AUTOMATION</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">BS</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Beacon SaaS</span><span class="font-mono text-mono-sm text-on-surface-variant">B2B PLATFORM</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">SE</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Solstice Energy</span><span class="font-mono text-mono-sm text-on-surface-variant">CLEANTECH</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">LF</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">LedgerFlow</span><span class="font-mono text-mono-sm text-on-surface-variant">TREASURY</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">PM</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">PulseMed</span><span class="font-mono text-mono-sm text-on-surface-variant">CLINICAL OPS</span></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0" aria-hidden="true">
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">VB</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Veridian Bio</span><span class="font-mono text-mono-sm text-on-surface-variant">LIFE SCIENCES</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">AF</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Atlas Freight</span><span class="font-mono text-mono-sm text-on-surface-variant">TELEMETRY</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">CA</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Cortex AI</span><span class="font-mono text-mono-sm text-on-surface-variant">AUTOMATION</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">BS</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Beacon SaaS</span><span class="font-mono text-mono-sm text-on-surface-variant">B2B PLATFORM</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">SE</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Solstice Energy</span><span class="font-mono text-mono-sm text-on-surface-variant">CLEANTECH</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">LF</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">LedgerFlow</span><span class="font-mono text-mono-sm text-on-surface-variant">TREASURY</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">PM</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">PulseMed</span><span class="font-mono text-mono-sm text-on-surface-variant">CLINICAL OPS</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Left -->
+        <div class="lavexa-marquee-row overflow-hidden lavexa-marquee-mask">
+          <div class="lavexa-marquee-track-right gap-gutter-md">
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">CS</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Cobalt Systems</span><span class="font-mono text-mono-sm text-on-surface-variant">SECURITY</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">AC</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Arbor Commerce</span><span class="font-mono text-mono-sm text-on-surface-variant">HEADLESS RETAIL</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">VO</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Vector Ops</span><span class="font-mono text-mono-sm text-on-surface-variant">DEVOPS</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">FL</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Foundry Labs</span><span class="font-mono text-mono-sm text-on-surface-variant">AI INFRA</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">TD</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Trellis Data</span><span class="font-mono text-mono-sm text-on-surface-variant">ANALYTICS</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">HG</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Harbor Grid</span><span class="font-mono text-mono-sm text-on-surface-variant">CLOUD NATIVE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium" aria-hidden="true">SA</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Summit Analytics</span><span class="font-mono text-mono-sm text-on-surface-variant">ENTERPRISE</span></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0" aria-hidden="true">
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">CS</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Cobalt Systems</span><span class="font-mono text-mono-sm text-on-surface-variant">SECURITY</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">AC</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Arbor Commerce</span><span class="font-mono text-mono-sm text-on-surface-variant">HEADLESS RETAIL</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">VO</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Vector Ops</span><span class="font-mono text-mono-sm text-on-surface-variant">DEVOPS</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">FL</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Foundry Labs</span><span class="font-mono text-mono-sm text-on-surface-variant">AI INFRA</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">TD</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Trellis Data</span><span class="font-mono text-mono-sm text-on-surface-variant">ANALYTICS</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">HG</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Harbor Grid</span><span class="font-mono text-mono-sm text-on-surface-variant">CLOUD NATIVE</span></div>
+              </div>
+              <div class="shrink-0 flex items-center gap-3 px-6 py-4 rounded bg-surface-container-lowest border border-outline-variant">
+                <span class="w-8 h-8 rounded-sm bg-surface-variant text-primary flex items-center justify-center font-mono text-mono-sm font-medium">SA</span>
+                <div class="flex flex-col"><span class="font-title text-title-md text-on-surface whitespace-nowrap">Summit Analytics</span><span class="font-mono text-mono-sm text-on-surface-variant">ENTERPRISE</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Domains We Serve -->
-    <section class="border-b border-outline-variant bg-surface">
+    <section class="border-b border-outline-variant bg-surface lavexa-scroll">
       <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
         <div class="flex items-end justify-between gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm max-w-2xl">
@@ -218,14 +464,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               We bring deep domain context to every engagement, not just code delivery.
             </p>
           </div>
-          <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" data-design-text-token="label-lg">
+          <a href="../industries-desktop/IndustriesDesktop.html" class="group font-label text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" data-design-text-token="label-lg">
             <span>View all industries we serve</span>
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
 
         <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
-          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between gap-2">
               <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">FinTech &amp; Payments</h3>
               <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">account_balance</span>
@@ -233,7 +479,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Real-time ledger architectures, payment orchestration, and PCI-DSS compliant platforms.</p>
           </a>
 
-          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between gap-2">
               <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Healthcare &amp; Life Sciences</h3>
               <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">medical_services</span>
@@ -241,7 +487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">HIPAA-ready clinical portals, HL7/FHIR integrations, and audited patient data pipelines.</p>
           </a>
 
-          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between gap-2">
               <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Logistics &amp; Supply Chain</h3>
               <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">local_shipping</span>
@@ -249,7 +495,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Low-latency fleet telemetry, warehouse automation, and predictive routing engines.</p>
           </a>
 
-          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between gap-2">
               <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Retail &amp; E-commerce</h3>
               <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">storefront</span>
@@ -257,7 +503,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">High-concurrency headless storefronts, inventory sync, and personalized checkout flows.</p>
           </a>
 
-          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between gap-2">
               <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">PropTech &amp; Real Estate</h3>
               <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">apartment</span>
@@ -265,7 +511,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Portfolio analytics, automated lease workflows, and geospatial property marketplaces.</p>
           </a>
 
-          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <a href="../industries-desktop/IndustriesDesktop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between gap-2">
               <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">B2B SaaS &amp; Platforms</h3>
               <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">hub</span>
@@ -277,7 +523,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Core Metric Capabilities -->
-    <section class="border-b border-outline-variant bg-surface-container-low">
+    <section class="border-b border-outline-variant bg-surface-container-low lavexa-scroll">
       <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm">
           <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Core Metric Capabilities</span>
@@ -285,7 +531,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-4 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-4 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between">
               <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">01 // ARCHITECTURE</span>
               <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">layers</span>
@@ -296,7 +542,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </article>
 
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-4 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-4 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between">
               <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">02 // INTELLIGENCE</span>
               <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">neurology</span>
@@ -307,7 +553,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </article>
 
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-4 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-4 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <header class="flex items-center justify-between">
               <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">03 // PERFORMANCE</span>
               <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">speed</span>
@@ -322,7 +568,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- How We Engineer -->
-    <section class="border-b border-outline-variant bg-surface">
+    <section class="border-b border-outline-variant bg-surface lavexa-scroll">
       <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// How We Engineer</span>
@@ -335,7 +581,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
-          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant">
+          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">Phase 01</span>
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Discover &amp; Architect</h3>
             <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
@@ -343,7 +589,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </article>
 
-          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant">
+          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">Phase 02</span>
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Design &amp; Prototype</h3>
             <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
@@ -351,7 +597,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </article>
 
-          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant">
+          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">Phase 03</span>
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Build &amp; Integrate</h3>
             <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
@@ -359,7 +605,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </article>
 
-          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant">
+          <article class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-low border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">Phase 04</span>
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Launch &amp; Scale</h3>
             <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
@@ -371,7 +617,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Capabilities Matrix -->
-    <section class="border-b border-outline-variant bg-surface-container-low">
+    <section class="border-b border-outline-variant bg-surface-container-low lavexa-scroll">
       <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
         <div class="flex items-end justify-between gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm max-w-2xl">
@@ -383,14 +629,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               We deploy cross-functional squads to engineer reliable software systems, intelligent automation pipelines, and audited cloud infrastructure.
             </p>
           </div>
-          <a href="../services-desktop/ServicesDesktop.html" class="font-label text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" data-design-text-token="label-lg">
+          <a href="../services-desktop/ServicesDesktop.html" class="group font-label text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5" data-design-text-token="label-lg">
             <span>View all services</span>
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
 
         <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <div class="flex flex-col gap-3">
               <header class="flex items-center justify-between">
                 <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Application Engineering</h3>
@@ -408,7 +654,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </footer>
           </article>
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <div class="flex flex-col gap-3">
               <header class="flex items-center justify-between">
                 <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">AI &amp; Intelligent Automation</h3>
@@ -426,7 +672,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </footer>
           </article>
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <div class="flex flex-col gap-3">
               <header class="flex items-center justify-between">
                 <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cloud &amp; DevOps Infrastructure</h3>
@@ -444,7 +690,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </footer>
           </article>
 
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <div class="flex flex-col gap-3">
               <header class="flex items-center justify-between">
                 <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Secure-by-Design Software</h3>
@@ -466,7 +712,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
 
     <!-- Project CTA Banner -->
-    <section class="bg-surface">
+    <section class="bg-surface lavexa-scroll">
       <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-center">
         <div class="col-span-7 flex flex-col gap-gutter-md">
           <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Initializing Project</span>
@@ -477,13 +723,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Let&#39;s map out your project requirements, technology roadmap, and deployment timeline. Connect with our core engineering squad directly.
           </p>
           <div class="flex items-center gap-gutter-lg pt-2">
-            <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container hover:-translate-y-0.5 transition-[transform,background-color] duration-state-change">
               <span data-design-text-token="label-lg">Submit Project Specifications</span>
             </a>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
           </div>
         </div>
-        <div class="col-span-5 rounded border border-outline-variant bg-surface-container-low p-6 flex flex-col gap-4">
+        <div class="col-span-5 rounded border border-outline-variant hover:border-primary bg-surface-container-low p-6 flex flex-col gap-4 transition-colors duration-surface-enter">
           <div class="flex items-center justify-between border-b border-outline-variant pb-3">
             <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Why LAVEXA</span>
             <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">PARTNER MODEL</span>
@@ -552,6 +798,171 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Hero Interactive Constellation Mesh
+      var canvas = document.getElementById('hero-constellation');
+      if (canvas && canvas.getContext && !reducedMotion) {
+        var ctx = canvas.getContext('2d');
+        var parent = canvas.parentElement;
+        var particles = [];
+        var mouse = { x: -9999, y: -9999 };
+        var width = 0;
+        var height = 0;
+
+        function resizeCanvas() {
+          if (!parent) return;
+          var rect = parent.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initParticles() {
+          particles = [];
+          var count = Math.max(22, Math.min(44, Math.floor((width * height) / 22000)));
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.42,
+              vy: (Math.random() - 0.5) * 0.42,
+              r: 1.5 + Math.random() * 1.4
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            var dxm = mouse.x - p.x;
+            var dym = mouse.y - p.y;
+            var distM = Math.sqrt(dxm * dxm + dym * dym);
+            if (distM > 0 && distM < 150) {
+              p.x += (dxm / distM) * 0.35;
+              p.y += (dym / distM) * 0.35;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 69, 50, 0.22)';
+            ctx.fill();
+
+            for (var j = i + 1; j < particles.length; j++) {
+              var q = particles[j];
+              var dx = p.x - q.x;
+              var dy = p.y - q.y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(0, 69, 50, ' + ((1 - dist / 135) * 0.14).toFixed(3) + ')';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          window.requestAnimationFrame(draw);
+        }
+
+        resizeCanvas();
+        initParticles();
+        window.addEventListener('resize', function () { resizeCanvas(); initParticles(); });
+        if (parent) {
+          parent.addEventListener('mousemove', function (e) {
+            var rect = parent.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+          });
+          parent.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
+        }
+        window.requestAnimationFrame(draw);
+      }
+
+      // 2. Hero Typewriter Emphasis Cycle
+      var twEl = document.getElementById('lavexa-typewriter');
+      if (twEl && !reducedMotion) {
+        var phrases = ['the real world.', 'production load.', 'global scale.', 'zero-downtime SLAs.'];
+        var pIdx = 0;
+        var cIdx = phrases[0].length;
+        var deleting = false;
+
+        function tickTypewriter() {
+          var current = phrases[pIdx];
+          if (!deleting) {
+            if (cIdx < current.length) {
+              cIdx++;
+              twEl.textContent = current.slice(0, cIdx);
+              setTimeout(tickTypewriter, 55);
+            } else {
+              deleting = true;
+              setTimeout(tickTypewriter, 2200);
+            }
+          } else {
+            if (cIdx > 0) {
+              cIdx--;
+              twEl.textContent = current.slice(0, cIdx);
+              setTimeout(tickTypewriter, 32);
+            } else {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(tickTypewriter, 320);
+            }
+          }
+        }
+        setTimeout(function () { deleting = true; tickTypewriter(); }, 2400);
+      }
+
+      // 3. Animated Stat Counters
+      var counters = document.querySelectorAll('[data-count-to]');
+      if (counters.length && !reducedMotion) {
+        counters.forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count-to'), 10);
+          var suffix = el.getAttribute('data-count-suffix') || '';
+          if (isNaN(target)) return;
+          var start = performance.now();
+          var duration = 900;
+          function step(now) {
+            var progress = Math.min(1, (now - start) / duration);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            } else {
+              el.textContent = target + suffix;
+            }
+          }
+          window.requestAnimationFrame(step);
+        });
+      }
+
+      // 4. Scroll-Triggered Section Transitions
+      var scrollSections = document.querySelectorAll('.lavexa-scroll');
+      if (scrollSections.length && 'IntersectionObserver' in window && !reducedMotion) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('lavexa-in');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        scrollSections.forEach(function (sec) { obs.observe(sec); });
+      }
+    })();
+  </script>
 
 
 </body></html>

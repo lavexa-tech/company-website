@@ -1,5 +1,6 @@
 import { home } from '../../content/about'
 import { pillars } from '../../content/pillars'
+import { ScrollReveal } from '../motion/ScrollReveal'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { Icon } from '../ui/Icon'
@@ -7,7 +8,7 @@ import { SectionMarker } from '../ui/SectionMarker'
 
 export function EngineeringPillars() {
   return (
-    <section className="border-b border-outline-variant bg-surface-container-low">
+    <ScrollReveal as="section" className="border-b border-outline-variant bg-surface-container-low">
       <Container className="flex flex-col gap-gutter-xl py-section-sm md:py-section-lg">
         <div className="flex flex-col gap-gutter-sm">
           <SectionMarker>{home.pillarsMarker}</SectionMarker>
@@ -31,6 +32,6 @@ export function EngineeringPillars() {
           ))}
         </div>
       </Container>
-    </section>
+    </ScrollReveal>
   )
 }

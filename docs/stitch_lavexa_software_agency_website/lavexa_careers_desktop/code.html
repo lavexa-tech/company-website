@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers — LAVEXA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#004532',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#065F46',
+        'on-primary-container': '#8BD6B7',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'accent': '#D97707',
+        'tertiary': '#652925',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F9FAF8',
+        'on-background': '#191C1B',
+        'surface': '#F9FAF8',
+        'surface-dim': '#D9DAD8',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F4F2',
+        'surface-container': '#EDEEEC',
+        'surface-container-high': '#E7E8E6',
+        'surface-container-highest': '#E1E3E1',
+        'on-surface': '#191C1B',
+        'surface-variant': '#DAE5DE',
+        'on-surface-variant': '#3F4944',
+        'outline': '#6F7973',
+        'outline-variant': '#BEC9C2',
+        'inverse-surface': '#2E3130',
+        'inverse-on-surface': '#F0F1EF',
+        'inverse-primary': '#8BD6B6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes lavexa-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-scroll-in { from { opacity: 0.72; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .lavexa-reveal { animation: lavexa-rise 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-scroll.lavexa-in { animation: lavexa-scroll-in 480ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-delay-1 { animation-delay: 80ms; }
+    .lavexa-delay-2 { animation-delay: 160ms; }
+    .lavexa-delay-3 { animation-delay: 240ms; }
+    @media (prefers-reduced-motion: reduce) { .lavexa-reveal, .lavexa-scroll.lavexa-in { animation: none; opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Shell -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-3 text-on-surface">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md" aria-hidden="true">L</span>
+        <span class="font-display text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">LAVEXA</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xl">
+        <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Home</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Industries</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">About</a>
+        <a href="../careers-desktop/CareersDesktop.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Careers</a>
+      </nav>
+
+      <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg">Start a Project</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Header -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-end">
+        <div class="col-span-8 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-2 lavexa-reveal">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-variant text-primary border border-primary font-mono text-mono-sm">
+              <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
+              </span>
+              <span data-design-text-token="mono-sm">2 INTERNSHIP OPENINGS</span>
+            </span>
+          </div>
+          <h1 class="font-display text-display-md text-on-surface text-balance lavexa-reveal lavexa-delay-1" data-design-text-token="display-md">
+            Build real production systems from day one.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty lavexa-reveal lavexa-delay-2" data-design-text-token="body-lg">
+            Join LAVEXA&#39;s senior engineering pods as an intern. We pair early-career builders directly with principal architects on live SaaS, web, and cloud infrastructure systems — no busywork.
+          </p>
+        </div>
+
+        <div class="col-span-4 rounded border border-outline-variant hover:border-primary hover:-translate-y-0.5 bg-surface-container-low p-6 flex flex-col gap-2 transition-[transform,border-color] duration-surface-enter ease-surface-enter lavexa-reveal lavexa-delay-3">
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">PROGRAM STRUCTURE</span>
+          <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3–6 Month Paid Cohort</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Remote or hybrid · Direct senior mentorship · Full-time conversion path</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Internship Positions -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Open Internship Roles</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Current Openings</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Role 1: Web Development Intern -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lavexa-scroll h-full flex flex-col justify-between gap-6 p-8 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">INTERNSHIP 01 // FULL-STACK WEB</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">REMOTE / HYBRID</span>
+              </header>
+
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Web Development Intern</h3>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Work alongside senior product engineers building multi-tenant SaaS interfaces, versioned REST/GraphQL APIs, and responsive enterprise dashboards.
+              </p>
+
+              <div class="border-t border-outline-variant pt-4 flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">What You Will Build</span>
+                <ul class="flex flex-col gap-2">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Accessible, token-driven UI components in React and TypeScript.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Backend endpoints, PostgreSQL schemas, and automated integration tests.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">React</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">TypeScript</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Node.js</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">PostgreSQL</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-4">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">3–6 Months · Paid</span>
+              <a href="#apply-internship" onclick="document.getElementById(&#39;role-select&#39;).value=&#39;web-dev&#39;" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Apply for Web Dev</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Role 2: DevOps & Cloud Intern -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lavexa-scroll h-full flex flex-col justify-between gap-6 p-8 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
+            <div class="flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">INTERNSHIP 02 // CLOUD &amp; INFRASTRUCTURE</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-primary font-mono text-mono-sm" data-design-text-token="mono-sm">REMOTE / HYBRID</span>
+              </header>
+
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">DevOps &amp; Cloud Intern</h3>
+
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Learn deterministic infrastructure engineering by maintaining CI/CD pipelines, containerized workloads, and AWS observability stacks.
+              </p>
+
+              <div class="border-t border-outline-variant pt-4 flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">What You Will Build</span>
+                <ul class="flex flex-col gap-2">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reusable Terraform modules, Docker builds, and CI/CD release gates.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Structured log pipelines, SLO alerting, and zero-downtime deployments.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">AWS</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Terraform</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Docker</span>
+                <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">CI/CD</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-4">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">3–6 Months · Paid</span>
+              <a href="#apply-internship" onclick="document.getElementById(&#39;role-select&#39;).value=&#39;devops&#39;" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Apply for DevOps</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Internships Work -->
+    <section class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Mentorship Model</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">What to expect in a LAVEXA pod.</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">rate_review</span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Direct Code Reviews</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Every pull request is reviewed by a senior engineer with clear architectural feedback and pairing sessions.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">deployed_code</span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Production Exposure</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Ship real features and infrastructure modules into monitored staging and production environments.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-3 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">trending_up</span>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Path to Full-Time</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Interns who ship consistently receive priority offers to join our permanent engineering pods.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship Application Form -->
+    <section id="apply-internship" class="bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Apply Now</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Submit your internship application.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Share your GitHub or portfolio link and tell us what you&#39;ve built. Our engineering leads review every application directly.
+          </p>
+          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">RECRUITING CONTACT</span>
+            <span class="font-title text-title-md text-primary" data-design-text-token="title-md">careers@lavexa.dev</span>
+          </div>
+        </div>
+
+        <div class="col-span-7 rounded border border-outline-variant bg-surface-container-lowest p-8">
+          <form class="flex flex-col gap-5" onsubmit="event.preventDefault();">
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full Name</span>
+                <input type="text" placeholder="e.g. Aarav Nair" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Address</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+                  <input type="email" placeholder="aarav@university.edu" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Internship Track</span>
+                <select id="role-select" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="web-dev">Web Development Intern</option>
+                  <option value="devops">DevOps &amp; Cloud Intern</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">GitHub / Portfolio URL</span>
+                <input type="url" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Notable Project or Technical Note</span>
+              <textarea rows="4" placeholder="Briefly describe a web app, API, or infrastructure setup you built and what you learned..." class="w-full px-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+            </label>
+
+            <div class="flex items-center justify-between pt-2">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">We reply to every candidate within 3 business days.</span>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submit Application</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer Shell -->
+  <footer class="border-t border-outline-variant bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-sm grid grid-cols-12 gap-gutter-xl">
+      <div class="col-span-4 flex flex-col gap-3">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-body-sm" aria-hidden="true">L</span>
+          <span class="font-display text-headline-sm text-on-surface" data-design-text-token="headline-sm">LAVEXA</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          High-integrity product engineering for founders and teams building mission-critical digital systems.
+        </p>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Company</span>
+        <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Home</a>
+        <a href="../about-desktop/AboutDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">About</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Services</a>
+        <a href="../industries-desktop/IndustriesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Industries</a>
+        <a href="../careers-desktop/CareersDesktop.html" class="font-body text-body-sm text-primary font-bold" data-design-text-token="body-sm">Careers</a>
+        <a href="../start-project-desktop/StartProjectDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Contact</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Services</span>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Application Engineering</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">AI &amp; Automation</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Cloud &amp; DevOps</a>
+        <a href="../services-desktop/ServicesDesktop.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Secure Systems</a>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface uppercase" data-design-text-token="label-md">Contact</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">hello@lavexa.dev</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">careers@lavexa.dev</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Global Engineering Pods</span>
+      </div>
+    </div>
+    <div class="border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-4 flex items-center justify-between">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 LAVEXA Technologies. All rights reserved.</span>
+        <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Environment: Production / Stable</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.lavexa-scroll');
+      if (els.length && 'IntersectionObserver' in window && !reducedMotion) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lavexa-in'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { obs.observe(el); });
+      }
+    })();
+  </script>
+
+
+</body></html>

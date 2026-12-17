@@ -28,10 +28,13 @@ No auth, CMS, or app backend in v1. Contact is a client-side intake form that po
 /services         Services
 /industries       Industries
 /about            About
+/vision-mission   Vision & Mission (footer Company)
+/careers          Careers (internships)
 /start-a-project  Start a Project (footer: Contact)
 ```
 
-Primary nav: Home · Services · Industries · About  
+Primary nav: Home · Services · Industries · About · Careers  
+Footer Company also: Vision & Mission  
 Global CTA: Start a Project → `/start-a-project`
 
 ## 4. Application structure
@@ -48,17 +51,23 @@ src/
     Services.jsx
     Industries.jsx
     About.jsx
+    VisionMission.jsx
+    Careers.jsx
     StartProject.jsx
   components/
-    chrome/                 # Logo, Header, Footer, MobileNav
+    chrome/                 # Logo, Header, Footer, MobileNav, ScrollToTop
     ui/                     # Button, Badge, Card, Input, Textarea, Tag, SectionMarker, Container
-    sections/               # Home compositions (Hero, StatsBar, …)
+    sections/               # Home compositions (Hero, StatsBar, ClientsMarquee, …)
+    motion/                 # ScrollReveal
     services/               # ServicePillar
     industries/             # IndustryCard
     about/                  # SpecPanel, WhyGrid
+    vision/                 # VisionMissionCards, PrinciplesGrid
+    careers/                # InternshipRoleCard, MentorshipGrid, InternshipApplicationForm
     contact/                # ContactChannels, ProjectIntakeForm
-  content/                  # Typed JS modules (copy + structure)
-  styles/                   # tokens.css, global.css
+  content/                  # Typed JS modules, including careers.js, clients.js, vision.js
+  hooks/                    # usePrefersReducedMotion
+  styles/                   # motion.css (imported from index.css)
   assets/images/
   lib/                      # contactApi.js, analytics.js (optional)
 ```
@@ -66,13 +75,13 @@ src/
 ## 5. Shared chrome
 
 - **Header:** sticky, opaque `surface`, 1px bottom `outline-variant`; logo mark + LAVEXA; active nav = primary + bottom border; desktop full links; mobile CTA + hamburger drawer.
-- **Footer:** brand · Company · Services · Contact (`hello@lavexa.dev`, `lavexa.dev`) · © 2026 + `Environment: Production / Stable`.
+- **Footer:** brand · Company (incl. Vision & Mission, Careers) · Services · Contact (`hello@lavexa.dev`, `careers@lavexa.dev`, `lavexa.dev`) · © 2026 + `Environment: Production / Stable`.
 
 ## 6. Page compositions
 
 ### Home
 
-Hero → Stats → Domains → Engineering pillars → Process (Phase 01–04) → Capabilities preview → Project CTA → Footer
+Hero (constellation + typewriter) → Stats (count-up) → Trusted-By clients marquee → Domains → Engineering pillars → Process (Phase 01–04) → Capabilities preview → Project CTA → Footer
 
 ### Services
 
@@ -90,6 +99,14 @@ Ideology hero + image → Spec panel (`lavexa_spec.yaml`) → Why LAVEXA (4 card
 
 Left: channels + SLA · Right: intake form (name, email, track checkboxes, scope, submit)
 
+### Careers
+
+Page header (openings badge + program card) → Current openings (2 internship role cards) → Mentorship model (3 cards) → Apply form (name, email, track select, portfolio URL, notes, submit) → Footer
+
+### Vision & Mission
+
+Hero (badge + north-star card) → Vision & Mission cards → Principles in Practice (4) → Bottom CTA (Start a Project / About)
+
 ## 7. Design token layer
 
 Implement from `lavexa_design_system.md`:
@@ -99,16 +116,16 @@ Implement from `lavexa_design_system.md`:
 - Layout: max-width 1280px (`max-w-7xl`), gutter 16–24, page margin 32 desktop / 16 mobile, section 80 / 48
 - Elevation: **no drop shadows**; depth via tonal surfaces + 1px borders
 - Radius: 4px default, 2px tags; pills only for status dots
-- Motion: 120ms state-change; 220ms surface-enter; no bounce/loop
+- Motion: 120ms state-change; 220ms surface-enter; Home adds reveal/scroll-in, marquee, typewriter, constellation; all gated by `prefers-reduced-motion`
 
 ## 8. Content & data flow
 
 ```
 content/*.js  →  pages compose sections  →  static HTML
-ProjectIntakeForm → validate → POST contact provider → success/error UI
+ProjectIntakeForm / InternshipApplicationForm → validate → POST contact provider → success/error UI
 ```
 
-Shared content modules drive Home previews and full pages (e.g. `industries.js`, `services.js`).
+Shared content modules drive Home previews and full pages (e.g. `industries.js`, `services.js`, `careers.js`). Both forms post through `contactApi.js` (Formspree or demo mode), tagged with `formType`.
 
 ## 9. Responsive strategy
 

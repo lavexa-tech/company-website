@@ -111,7 +111,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes lavexa-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lavexa-scroll-in { from { opacity: 0.72; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .lavexa-reveal { animation: lavexa-rise 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-scroll.lavexa-in { animation: lavexa-scroll-in 480ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .lavexa-delay-1 { animation-delay: 80ms; }
+    .lavexa-delay-2 { animation-delay: 160ms; }
+    .lavexa-delay-3 { animation-delay: 240ms; }
+    @media (prefers-reduced-motion: reduce) { .lavexa-reveal, .lavexa-scroll.lavexa-in { animation: none; opacity: 1; transform: none; } }
+  </style>
 </head>
 <body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -128,6 +139,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="../services-desktop/ServicesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Services</a>
         <a href="../industries-desktop/IndustriesDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Industries</a>
         <a href="../about-desktop/AboutDesktop.html" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">About</a>
+        <a href="../careers-desktop/CareersDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Careers</a>
       </nav>
 
       <a href="../start-project-desktop/StartProjectDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
@@ -141,16 +153,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section class="border-b border-outline-variant bg-surface">
       <div class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg grid grid-cols-12 gap-gutter-xl items-center">
         <div class="col-span-6 flex flex-col gap-gutter-md">
-          <span class="font-mono text-mono-sm text-primary uppercase" data-design-text-token="mono-sm">// Operational Ideology</span>
-          <h1 class="font-display text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+          <span class="font-mono text-mono-sm text-primary uppercase lavexa-reveal" data-design-text-token="mono-sm">// Operational Ideology</span>
+          <h1 class="font-display text-display-md text-on-surface text-balance lavexa-reveal lavexa-delay-1" data-design-text-token="display-md">
             We build digital products, not just temporary scripts.
           </h1>
-          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty lavexa-reveal lavexa-delay-2" data-design-text-token="body-lg">
             Most traditional development shops hand over a code framework and vanish. LAVEXA operates as your product engineering partner — collaborating on architectural roadmaps, infrastructure scaling, and long-term maintenance.
           </p>
         </div>
-        <div class="col-span-6 rounded border border-outline-variant bg-surface-container-lowest p-3">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLWEJ1TbknbhiDiZVgVpQ7-aYk54aYKThES4dUhOdzO9wpqvaoyxMvPm7ziXandhPVK2yjx3Qi12xb0aMJZUvknwKraHFjoBt-JRZC-qWMP1CeH7Z2-qiDfXNTLBU0FDhOU4Hejvgeectw3vSWdSGHvG277HrHOVtmHhCOd2BeQNCLGyvJ8XLYGodpl41Rf7FdFIKKPcQZ0gIBM7hZufjaP8FSK-of5Z1ZfIZJU9TFNJI2w-tiFYphDcOWUkdsYTPPR8I" alt="LAVEXA software engineering studio workspace" class="w-full h-80 object-cover rounded-sm">
+        <div class="group col-span-6 rounded border border-outline-variant hover:border-primary bg-surface-container-lowest p-3 overflow-hidden transition-colors duration-surface-enter ease-surface-enter lavexa-reveal lavexa-delay-3">
+          <img src="images/image_1.png" alt="LAVEXA software engineering studio workspace" class="w-full h-80 object-cover rounded-sm group-hover:scale-[1.02] transition-transform duration-surface-enter ease-surface-enter">
         </div>
       </div>
     </section>
@@ -204,28 +216,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="lavexa-scroll h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Senior-Only Pods</h3>
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
               Every engagement is staffed by senior engineers, not a rotating bench of trainees. You work directly with the people writing your code.
             </p>
           </article>
 
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="lavexa-scroll h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Security From Day Zero</h3>
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
               Threat modeling and access design happen during architecture, not as a pre-launch audit. Fewer surprises, fewer rewrites.
             </p>
           </article>
 
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="lavexa-scroll h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Transparent Delivery</h3>
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
               Weekly demos, shared backlogs, and direct access to engineering leads — no black-box status reports.
             </p>
           </article>
 
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="lavexa-scroll h-full flex flex-col gap-2 p-6 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary hover:-translate-y-0.5 transition-[transform,border-color] duration-surface-enter ease-surface-enter">
             <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Built to Last</h3>
             <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
               We design for the system you&#39;ll have in three years, not just the one you need this quarter.
@@ -281,6 +293,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.lavexa-scroll');
+      if (els.length && 'IntersectionObserver' in window && !reducedMotion) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lavexa-in'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { obs.observe(el); });
+      }
+    })();
+  </script>
 
 
 </body></html>

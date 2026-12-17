@@ -1,11 +1,12 @@
 import { home } from '../../content/about'
 import { processPhases } from '../../content/process'
+import { ScrollReveal } from '../motion/ScrollReveal'
 import { Container } from '../ui/Container'
 import { SectionMarker } from '../ui/SectionMarker'
 
 export function ProcessPhases() {
   return (
-    <section className="border-b border-outline-variant bg-surface">
+    <ScrollReveal as="section" className="border-b border-outline-variant bg-surface">
       <Container className="flex flex-col gap-gutter-xl py-section-sm md:py-section-lg">
         <div className="flex max-w-2xl flex-col gap-gutter-sm">
           <SectionMarker>{home.processMarker}</SectionMarker>
@@ -32,6 +33,6 @@ export function ProcessPhases() {
           ))}
         </div>
       </Container>
-    </section>
+    </ScrollReveal>
   )
 }

@@ -1,0 +1,30 @@
+export const clientsSection = {
+  marker: '// Trusted By Leading Teams',
+  title: 'Trusted by 85+ Businesses Around the Globe',
+  body: 'From high-growth FinTechs to regulated healthcare networks and global logistics operators.',
+  retention: '96% CLIENT RETENTION',
+}
+
+export const clients = [
+  { mark: 'MP', name: 'Meridian Pay', sector: 'FINTECH' },
+  { mark: 'VL', name: 'Veloce Logistics', sector: 'SUPPLY CHAIN' },
+  { mark: 'KH', name: 'Kinetix Health', sector: 'HEALTHCARE' },
+  { mark: 'AR', name: 'Apex Retail', sector: 'COMMERCE' },
+  { mark: 'SP', name: 'Strata PropTech', sector: 'REAL ESTATE' },
+  { mark: 'NC', name: 'Northstar Cloud', sector: 'INFRASTRUCTURE' },
+  { mark: 'HF', name: 'Helios FinTech', sector: 'PAYMENTS' },
+  { mark: 'VB', name: 'Veridian Bio', sector: 'LIFE SCIENCES' },
+  { mark: 'AF', name: 'Atlas Freight', sector: 'TELEMETRY' },
+  { mark: 'CA', name: 'Cortex AI', sector: 'AUTOMATION' },
+  { mark: 'BS', name: 'Beacon SaaS', sector: 'B2B PLATFORM' },
+  { mark: 'SE', name: 'Solstice Energy', sector: 'CLEANTECH' },
+  { mark: 'LF', name: 'LedgerFlow', sector: 'TREASURY' },
+  { mark: 'PM', name: 'PulseMed', sector: 'CLINICAL OPS' },
+  { mark: 'CS', name: 'Cobalt Systems', sector: 'SECURITY' },
+  { mark: 'AC', name: 'Arbor Commerce', sector: 'HEADLESS RETAIL' },
+  { mark: 'VO', name: 'Vector Ops', sector: 'DEVOPS' },
+  { mark: 'FL', name: 'Foundry Labs', sector: 'AI INFRA' },
+  { mark: 'TD', name: 'Trellis Data', sector: 'ANALYTICS' },
+  { mark: 'HG', name: 'Harbor Grid', sector: 'CLOUD NATIVE' },
+  { mark: 'SA', name: 'Summit Analytics', sector: 'ENTERPRISE' },
+]
