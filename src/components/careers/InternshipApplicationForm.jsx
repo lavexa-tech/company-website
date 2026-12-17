@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { careersForm, internshipRoles } from '../../content/careers'
 import { site } from '../../content/site'
 import { submitInternshipApplication } from '../../lib/contactApi'
 import { Button } from '../ui/Button'
 import { Input, InputWithIcon, Textarea } from '../ui/Input'
+import { Toast } from '../ui/Toast'
 
 const fieldClass =
   'w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary'
@@ -20,7 +21,11 @@ export function InternshipApplicationForm({ selectedTrack = 'web-dev' }) {
   const [form, setForm] = useState({ ...initialState, track: selectedTrack })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
-  const [message, setMessage] = useState('')
+  const [toast, setToast] = useState({ open: false, message: '', variant: 'success' })
+
+  const dismissToast = useCallback(() => {
+    setToast((current) => ({ ...current, open: false }))
+  }, [])
 
   useEffect(() => {
     if (selectedTrack) {
@@ -47,13 +52,13 @@ export function InternshipApplicationForm({ selectedTrack = 'web-dev' }) {
     if (!validate()) return
 
     setStatus('submitting')
-    setMessage('')
+    setToast({ open: false, message: '', variant: 'success' })
 
     try {
       const trackLabel =
         internshipRoles.find((role) => role.id === form.track)?.title || form.track
 
-      const result = await submitInternshipApplication({
+      await submitInternshipApplication({
         name: form.name.trim(),
         email: form.email.trim(),
         track: trackLabel,
@@ -62,22 +67,26 @@ export function InternshipApplicationForm({ selectedTrack = 'web-dev' }) {
       })
 
       setStatus('success')
-      setMessage(
-        result.demo
-          ? 'Application received (demo mode). Configure VITE_FORMSPREE_ENDPOINT for live delivery.'
-          : 'Application received. Our engineering leads will reply within 3 business days.',
-      )
+      setToast({
+        open: true,
+        variant: 'success',
+        message: 'Application received. Our engineering leads will reply within 3 business days.',
+      })
       setForm({ ...initialState, track: selectedTrack || 'web-dev' })
     } catch (error) {
       setStatus('error')
-      setMessage(
-        error.message ||
+      setToast({
+        open: true,
+        variant: 'error',
+        message:
+          error.message ||
           `Something went wrong. Please try again or email ${site.careersEmail}.`,
-      )
+      })
     }
   }
 
   return (
+    <>
     <form
       className="flex flex-col gap-5 rounded border border-outline-variant bg-surface-container-lowest p-5 md:p-8"
       onSubmit={handleSubmit}
@@ -174,19 +183,14 @@ export function InternshipApplicationForm({ selectedTrack = 'web-dev' }) {
           {status === 'submitting' ? 'Submitting…' : careersForm.submitLabel}
         </Button>
       </div>
-
-      {message ? (
-        <p
-          role="status"
-          className={`rounded border p-3 font-body text-body-sm ${
-            status === 'error'
-              ? 'border-error bg-error-container text-on-error-container'
-              : 'border-primary bg-surface-variant text-primary'
-          }`}
-        >
-          {message}
-        </p>
-      ) : null}
     </form>
+
+    <Toast
+      open={toast.open}
+      message={toast.message}
+      variant={toast.variant}
+      onClose={dismissToast}
+    />
+    </>
   )
 }

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { engineeringTracks } from '../../content/services'
 import { submitProjectIntake } from '../../lib/contactApi'
 import { Button } from '../ui/Button'
 import { CheckboxTile, Input, InputWithIcon, Textarea } from '../ui/Input'
+import { Toast } from '../ui/Toast'
 
 const initialState = {
   name: '',
@@ -15,7 +16,25 @@ export function ProjectIntakeForm() {
   const [form, setForm] = useState(initialState)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
-  const [message, setMessage] = useState('')
+  const [toast, setToast] = useState({ open: false, message: '', variant: 'success' })
+
+  const dismissToast = useCallback(() => {
+    setToast((current) => ({ ...current, open: false }))
+  }, [])
+
+  function clearError(field) {
+    setErrors((current) => {
+      if (!current[field]) return current
+      const next = { ...current }
+      delete next[field]
+      return next
+    })
+  }
+
+  function updateField(field, value) {
+    setForm((current) => ({ ...current, [field]: value }))
+    clearError(field)
+  }
 
   function toggleTrack(trackId) {
     setForm((current) => {
@@ -27,11 +46,17 @@ export function ProjectIntakeForm() {
           : [...current.tracks, trackId],
       }
     })
+    clearError('tracks')
   }
 
   function validate() {
     const next = {}
-    if (!form.name.trim()) next.name = 'Name / organization is required.'
+    const name = form.name.trim()
+    const nameWords = name.split(/\s+/).filter(Boolean)
+    if (!name) next.name = 'Name / organization is required.'
+    else if (name.length < 5 || nameWords.length < 2) {
+      next.name = 'Enter at least 2 words and 5 characters.'
+    }
     if (!form.email.trim()) next.email = 'Email is required.'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'Enter a valid email.'
     if (!form.scope.trim()) next.scope = 'Project scope is required.'
@@ -45,14 +70,14 @@ export function ProjectIntakeForm() {
     if (!validate()) return
 
     setStatus('submitting')
-    setMessage('')
+    setToast({ open: false, message: '', variant: 'success' })
 
     try {
       const trackLabels = engineeringTracks
         .filter((track) => form.tracks.includes(track.id))
         .map((track) => track.label)
 
-      const result = await submitProjectIntake({
+      await submitProjectIntake({
         name: form.name.trim(),
         email: form.email.trim(),
         tracks: trackLabels,
@@ -60,29 +85,35 @@ export function ProjectIntakeForm() {
       })
 
       setStatus('success')
-      setMessage(
-        result.demo
-          ? 'Specifications received (demo mode). Configure VITE_FORMSPREE_ENDPOINT for live delivery.'
-          : 'Specifications received. A principal architect will respond within one business day.',
-      )
+      setToast({
+        open: true,
+        variant: 'success',
+        message:
+          'Specifications received. A principal architect will respond within one business day.',
+      })
       setForm(initialState)
     } catch (error) {
       setStatus('error')
-      setMessage(error.message || 'Something went wrong. Please try again or email hello@lavexa.dev.')
+      setToast({
+        open: true,
+        variant: 'error',
+        message:
+          error.message || 'Something went wrong. Please try again or email hello@lavexa.dev.',
+      })
     }
   }
 
   return (
+    <>
     <form
       className="flex flex-col gap-6 rounded border border-outline-variant bg-surface-container-lowest p-6 md:p-8"
       onSubmit={handleSubmit}
       noValidate
     >
-      <div className="flex items-center justify-between border-b border-outline-variant pb-4">
+      <div className="border-b border-outline-variant pb-4">
         <h2 className="font-headline text-headline-sm text-on-surface">
           Project Intake Specifications
         </h2>
-        <span className="font-mono text-mono-sm text-primary">NDA READY</span>
       </div>
 
       <div className="grid grid-cols-1 gap-gutter-md md:grid-cols-2">
@@ -92,7 +123,7 @@ export function ProjectIntakeForm() {
             name="name"
             placeholder="e.g. Marcus Chen — Meridian Pay"
             value={form.name}
-            onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
+            onChange={(event) => updateField('name', event.target.value)}
             autoComplete="organization"
           />
           {errors.name ? (
@@ -108,7 +139,7 @@ export function ProjectIntakeForm() {
             placeholder="marcus@meridianpay.com"
             inputMode="email"
             value={form.email}
-            onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
+            onChange={(event) => updateField('email', event.target.value)}
             autoComplete="email"
           />
           {errors.email ? (
@@ -143,7 +174,7 @@ export function ProjectIntakeForm() {
           rows={5}
           placeholder="Describe your target architecture, key integrations, compliance needs, and desired launch window..."
           value={form.scope}
-          onChange={(event) => setForm((current) => ({ ...current, scope: event.target.value }))}
+          onChange={(event) => updateField('scope', event.target.value)}
         />
         {errors.scope ? (
           <p className="mt-1 font-body text-body-sm text-error">{errors.scope}</p>
@@ -158,19 +189,14 @@ export function ProjectIntakeForm() {
           {status === 'submitting' ? 'Submitting…' : 'Submit Project Specifications'}
         </Button>
       </div>
-
-      {message ? (
-        <p
-          role="status"
-          className={`rounded border p-3 font-body text-body-sm ${
-            status === 'error'
-              ? 'border-error bg-error-container text-on-error-container'
-              : 'border-primary bg-surface-variant text-primary'
-          }`}
-        >
-          {message}
-        </p>
-      ) : null}
     </form>
+
+    <Toast
+      open={toast.open}
+      message={toast.message}
+      variant={toast.variant}
+      onClose={dismissToast}
+    />
+    </>
   )
 }

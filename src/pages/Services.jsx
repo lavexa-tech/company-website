@@ -6,8 +6,13 @@ import { PageMeta } from '../components/ui/PageMeta'
 import { SectionMarker } from '../components/ui/SectionMarker'
 import { services } from '../content/services'
 import { pageMeta } from '../content/site'
+import { useScrollToHash } from '../hooks/useScrollToHash'
+
+const SERVICE_HASH_IDS = services.map((service) => service.id)
 
 export function Services() {
+  useScrollToHash('/services', SERVICE_HASH_IDS)
+
   return (
     <>
       <PageMeta title={pageMeta.services.title} description={pageMeta.services.description} />

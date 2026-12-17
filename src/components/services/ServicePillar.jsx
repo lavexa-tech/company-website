@@ -3,7 +3,10 @@ import { Tag } from '../ui/Tag'
 
 export function ServicePillar({ service }) {
   return (
-    <article className="grid grid-cols-1 items-start gap-gutter-xl rounded border border-outline-variant bg-surface-container-lowest p-6 md:grid-cols-12 md:p-8">
+    <article
+      id={service.id}
+      className="scroll-mt-24 grid grid-cols-1 items-start gap-gutter-xl rounded border border-outline-variant bg-surface-container-lowest p-6 md:grid-cols-12 md:p-8"
+    >
       <div className="flex flex-col gap-gutter-sm md:col-span-5">
         <span className="font-mono text-mono-sm text-secondary">{service.code}</span>
         <h2 className="font-headline text-headline-md text-on-surface">{service.title}</h2>

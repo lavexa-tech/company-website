@@ -30,10 +30,10 @@ export const footerCompany = [
 ]
 
 export const footerServices = [
-  { label: 'Application Engineering', to: '/services' },
-  { label: 'AI & Automation', to: '/services' },
-  { label: 'Cloud & DevOps', to: '/services' },
-  { label: 'Secure Systems', to: '/services' },
+  { label: 'Application Engineering', to: '/services#application' },
+  { label: 'AI & Automation', to: '/services#ai' },
+  { label: 'Cloud & DevOps', to: '/services#cloud' },
+  { label: 'Secure Systems', to: '/services#security' },
 ]
 
 export const pageMeta = {

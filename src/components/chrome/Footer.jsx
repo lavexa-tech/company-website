@@ -1,12 +1,40 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   footerCompany,
   footerServices,
   site,
 } from '../../content/site'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { Logo } from './Logo'
 
+function parseHashTarget(to) {
+  const hashIndex = to.indexOf('#')
+  if (hashIndex === -1) return null
+  return {
+    pathname: to.slice(0, hashIndex) || '/',
+    hash: to.slice(hashIndex),
+    id: to.slice(hashIndex + 1),
+  }
+}
+
 export function Footer() {
+  const location = useLocation()
+  const reducedMotion = usePrefersReducedMotion()
+
+  const handleServiceClick = (event, to) => {
+    const target = parseHashTarget(to)
+    if (!target) return
+
+    const alreadyThere =
+      location.pathname === target.pathname && location.hash === target.hash
+    if (!alreadyThere) return
+
+    event.preventDefault()
+    const el = document.getElementById(target.id)
+    if (!el) return
+    el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+  }
+
   return (
     <footer className="border-t border-outline-variant bg-surface-container-low">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-xl px-page-margin-mobile py-section-sm md:grid-cols-12 md:px-page-margin-desktop">
@@ -36,6 +64,7 @@ export function Footer() {
             <Link
               key={link.label}
               to={link.to}
+              onClick={(event) => handleServiceClick(event, link.to)}
               className="font-body text-body-sm text-on-surface-variant hover:text-primary"
             >
               {link.label}
